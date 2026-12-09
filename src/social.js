@@ -67,7 +67,7 @@ async function vote(button) {
 }
 async function share(button) {
   const id=button.dataset.share, artist=fitxes[id];
-  const url=new URL('https://boomrap-cat.vercel.app/'); url.hash=id;
+  const url=new URL('/artistes/'+encodeURIComponent(id),'https://boomrap-cat.vercel.app/');
   try {
     if (navigator.share) {
       await navigator.share({title:artist.name+' · Boomrap.cat',url:url.href});
