@@ -16,6 +16,7 @@ Obre http://localhost:8000. La web és estàtica, sense dependències ni pas de 
 - `src/app.js` i `src/dial.js`: fitxes i emissora.
 - `src/radar.js`: agenda i mapa.
 - `src/connexions/`: directori.
+- `src/artistes/`: directori d’artistes accessible sense JavaScript. Quan canviï `src/rimes.js`, regenera’l amb `node scripts/genera-directori.cjs`.
 
 ## Desplegament
 
