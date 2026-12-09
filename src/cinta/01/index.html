@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111110">
+<meta name="robots" content="noindex">
+<meta name="description" content="Cinta 01: la platina de Ràdio Boomrap.cat. Gira la cinta i escolta la prova d’emissió.">
+<title>Cinta 01 · Ràdio Boomrap.cat</title>
+<link rel="icon" type="image/x-icon" href="/favicon.ico?v=segell1"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=segell1">
+<link rel="stylesheet" href="/cinta/01/platina.css">
+<script src="/cinta/01/platina.js" defer></script>
+</head>
+<body>
+<main>
+<header class="station"><a href="/">BOOMRAP<span>.CAT</span></a><span>EMISSORA · PROVA 01</span></header>
+<h1>La platina<span>.</span></h1>
+<p class="intro">Rap dels Països Catalans.<br>Posa la cinta. Prem <b>PLAY</b>.</p>
+<section class="deck" aria-label="Platina Cinta 01">
+<div class="rail"><span>BR–01</span><span class="lamp">PLAYBACK</span></div>
+<div class="well">
+ <div class="tape" aria-hidden="true">
+  <i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i>
+  <div class="sticker">
+   <div class="logo">BOOMRAP<span>.CAT</span></div>
+   <div class="tape-middle"><strong id="tape-side">A</strong><div class="reel"><i></i></div><div class="window"></div><div class="reel"><i></i></div><b>C60</b></div>
+   <div class="tape-caption">CINTA 01</div>
+  </div>
+  <div class="tape-base"><i></i><i></i><i></i><i></i></div>
+ </div>
+</div>
+<div class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="display">
+ <div><p id="category">CARA A · FALCA</p><p id="title" aria-live="polite">Ràdio Boomrap.cat</p></div>
+ <span id="counter" aria-hidden="true">00:00</span>
+ <progress id="progress" max="1" value="0" aria-label="Progrés de l’àudio"></progress>
+</div>
+<div class="transport" aria-label="Controls de la platina">
+ <button id="back" type="button" aria-label="Torna al tall anterior"><i aria-hidden="true">⏪︎</i><span>REW</span></button>
+ <button id="play" class="play" type="button" aria-label="Reprodueix"><i id="play-icon" aria-hidden="true">▶</i><span id="play-label">PLAY</span></button>
+ <button id="stop" type="button" aria-label="Atura i rebobina el tall"><i aria-hidden="true">■</i><span>STOP</span></button>
+ <button id="next" type="button" aria-label="Ves al tall següent"><i aria-hidden="true">⏩︎</i><span>FF</span></button>
+</div>
+<div class="sides" role="group" aria-label="Gira la cinta">
+ <button type="button" data-side="A" aria-pressed="true"><b>CARA A</b><span>El so</span></button>
+ <button type="button" data-side="B" aria-pressed="false"><b>CARA B</b><span>El butlletí</span></button>
+</div>
+<p class="hint" id="status" role="status">Prem PLAY per engegar la cinta.</p>
+<noscript><p>Activa el JavaScript per fer servir la platina, o <a href="/assets/falca-boomrap-paisos-catalans.mp3">escolta la falca</a>.</p></noscript>
+<audio id="audio" preload="none" src="/assets/falca-boomrap-paisos-catalans.mp3"></audio>
+</section>
+<section class="notes" aria-label="Sobre la prova">
+ <p><b>Només àudio.</b> Falca, instrumentals de prova i una mostra del butlletí. Els talls s’encadenen dins de cada cara. No és una emissió en directe.</p>
+ <a href="/#agenda">Agenda de bolos</a><a href="/">Torna al fanzín</a>
+</section>
+</main>
+</body>
+</html>

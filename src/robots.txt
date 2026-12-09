@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://boomrap-cat.vercel.app/sitemap.xml

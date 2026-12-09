@@ -1,0 +1,356 @@
+'use strict';
+
+const fitxes = {
+  "lins-efx": {"name": "Lins EFX", "role": "MC i productor", "place": "El Pont de Suert", "map": "el-pont-de-suert", "work": "963 Hipertàlem", "song": "Hiroshima", "listenUrl": "https://open.spotify.com/track/00jU4HELgoGeTk0BsGyWI0", "why": "Lins EFX i Breitwieser van publicar l’LP «963 Hipertàlem» el 5 de novembre de 2026. A «Hiroshima», la lletra és de Lins EFX i la instrumental, de Breitwieser. Gravació, mescla i producció: La Zipera Records. Màster: Ivan Vizcaya.", "links": [["«Hiroshima» a Spotify", "https://open.spotify.com/track/00jU4HELgoGeTk0BsGyWI0"], ["«963 Hipertàlem» · La Zipera Records", "https://laziperarecords.com/hipertalem-963-12-vinyl-pre-order/"], ["Fitxa del disc", "https://music.amazon.es/albums/B0HPHVFGH7"]], "credits": ["vinnie-kairos"]},
+  "acros": {"name": "Acros", "role": "MC i beatmaker", "place": "Barcelona · trajectòria", "map": "barcelona", "work": "Rosa de Foc (feat. DJ X-Yeah)", "song": "Rosa de foc", "listenUrl": "https://www.youtube.com/watch?v=ZHxJ19jQhFA", "locationSource": "https://www.radiorahim.cat/artista/acros/", "styleSource": "https://www.radiorahim.cat/artista/acros/", "credits": ["ciniko"], "why": "Acros fa rap hardcore en català i signa bases com a VSC. El 2015 va fundar Bad Candy, un col·lectiu que va organitzar concerts de rap a l’escena underground de Barcelona. A «Rosa de foc» firma la producció com a VSC i hi participa DJ X-Yeah.", "links": [["Videoclip oficial · ACROS VSC", "https://www.youtube.com/watch?v=ZHxJ19jQhFA"], ["Acros · Radio Rahim Records", "https://www.radiorahim.cat/artista/acros/"], ["Crèdit de DJ X-Yeah · Apple Music", "https://music.apple.com/us/artist/acros/1436429647"]]},
+  "97onzas": {"name": "97onzas", "role": "Col·lectiu de rap", "place": "Vic i altres municipis", "map": "vic", "work": "Catalan Woodstock", "song": "OMMA", "locationSource": "https://www.enderrock.cat/edr/numero606/noticia/3905/p20", "styleSource": "https://www.ddgi.cat/municipis/Porqueres/CARTIPAS_WEB%20ABRIL%202026.pdf#page=14", "why": "97onzas és un col·lectiu amb membres de Vic, Sant Hipòlit de Voltregà, Ripoll i Banyoles. El 2026 publica Catalan Woodstock amb Propaganda pel Fet!, un EP que parteix del rap clàssic i s’obre a altres ritmes. «OMMA» n’és el segon tall.", "links": [["97onzas · Propaganda pel Fet!", "https://ppf.cat/index.php/cat/artistes/97onzas"], ["Entrevista al col·lectiu · Enderrock", "https://www.enderrock.cat/edr/numero606/noticia/3905/p20"]], "listenUrl": "https://music.apple.com/es/album/omma/1883695962?i=1883695968"},
+  "vinnie-kairos": {"name": "Vinnie Kairos", "role": "MC i beatmaker", "place": "Arenys de Mar", "map": "arenys-de-mar", "work": "El Següent Apòstol", "song": "El Següent Apòstol", "locationSource": "https://www.blanes.cat/docweb/2021-04-03-rap", "styleSource": "https://www.radiorahim.cat/artista/vinnie-kairos/", "credits": ["hereus"], "why": "MC i beatmaker nascut a Arenys de Mar, amb una trajectòria molt lligada a Girona. El sampleig és central en la seva feina. El 2026 publica «El Següent Apòstol» amb Lins EFX i Hereus del Beat, a través de Radio Rahim Distribution.", "links": [["Vinnie Kairos · Radio Rahim Records", "https://www.radiorahim.cat/artista/vinnie-kairos/"]], "listenUrl": "https://music.apple.com/us/album/el-seg%C3%BCent-ap%C3%B2stol-single/6810307907"},
+  "pode": {"name": "Pode", "role": "MC i productor", "place": "Mallorca", "map": "mallorca", "work": "Sortides i Arribades (BLACKTRACK Remix)", "song": "Sortides i Arribades (BLACKTRACK Remix)", "locationSource": "https://uepmallorca.app/pode-publica-temps-de-flors-rap-en-catala-amb-vocacio-universal/", "styleSource": "https://uepmallorca.app/pode-publica-temps-de-flors-rap-en-catala-amb-vocacio-universal/", "credits": ["blacktrack"], "why": "MC i productor mallorquí. A Temps de Flors (2025) combina el rap en català amb bases que miren al boom bap dels noranta. El 2026 publica la relectura de «Sortides i Arribades» remesclada per BLACKTRACK.", "links": [["Temps de Flors · context i crèdits", "https://uepmallorca.app/pode-publica-temps-de-flors-rap-en-catala-amb-vocacio-universal/"], ["Pode · entrevista a Rap és 1 Peix", "https://www.ivoox.com/en/un-rap-es-1-peix-15-12-25-amb-pode-audios-mp3_rf_165691931_1.html"]], "listenUrl": "https://music.apple.com/us/album/sortides-i-arribades-blacktrack-remix-single/1884207955"},
+  "rata-eap": {"name": "Rata EAP", "role": "MC", "place": "Sant Pere de Ribes", "map": "sant-pere-de-ribes", "work": "Sense embuts", "song": "Rasmunda", "listenUrl": "https://www.youtube.com/watch?v=MQIqiEqGUrQ", "locationSource": "https://eltingladu.cat/portfolio/rataeap/", "styleSource": "https://www.youtube.com/watch?v=MQIqiEqGUrQ", "why": "Rata EAP és un MC de Sant Pere de Ribes i membre fundador d’EAP Crew. «Rasmunda» és el primer avançament de Sense embuts, el seu projecte en solitari en català. Lletra i veu de Rata EAP, producció de DJ Ches i scratches de DJ Skut. Mescla i màster de Mos Producciones, videoclip de Daniel Vallés i disseny d’Estudi Senzill.", "links": [["Videoclip oficial · canal d’EAP Crew", "https://www.youtube.com/watch?v=MQIqiEqGUrQ"], ["Rata EAP · El Tingladu", "https://eltingladu.cat/portfolio/rataeap/"]]},
+  "lliris-de-nerium": {"name": "Llíris de Nèrium", "role": "Grup de rap", "place": "Montseny Osonenc", "map": "montseny", "work": "Bou beri bou", "song": "Bou beri bou", "listenUrl": "https://www.youtube.com/watch?v=Egec5_YQFag", "locationSource": "https://boirabaixa.cat/2026/06/07/tret-de-sortida-de-la-campanya-ens-costa-la-vida/", "styleSource": "https://www.youtube.com/watch?v=Egec5_YQFag", "credits": ["sr-a"], "why": "Llíris de Nèrium és un grup de hip-hop combatiu del Montseny Osonenc format per l’Egho, dentdelleó, RUS-74U i en Xertis. A «Bou beri bou», la base és de Xertis.", "links": [["Videoclip oficial de «Bou beri bou»", "https://www.youtube.com/watch?v=Egec5_YQFag"], ["«Lava Sessions n. 2» · Això’s Lava", "https://music.apple.com/us/album/lava-sessions-n-2-feat-gefs-xertis-hask-lliris-de-nerium-sr-%C3%A0/6779759017?i=6779759019"]], "lyric": {"kind": "Rima del grup", "excerpt": "Sou dins l'olla que us cou a la foguera hi ha enrenou!"}},
+  "sociologia-animal": {"name": "Sociología Animal", "role": "Grup de rap", "place": "València", "map": "valencia", "work": "Retrotopia (2026)", "song": "La bandera del poble", "listenUrl": "https://www.youtube.com/watch?v=t1lvan5FRGk", "locationSource": "https://www.valencianmusicoffice.com/en/artist/d312a85e-982b-4c99-9e81-576c42181522", "styleSource": "https://www.malditodigital.com/post/sociolog%C3%ADa-animal-lanza-la-bandera-del-poble-con-la-colaboraci%C3%B3n-especial-de-josep-nadal", "credits": ["aina-koda"], "why": "Renacencista i El Pianista van fundar Sociología Animal el 2018. A «La bandera del poble», un tema en valencià inclòs a Retrotopia, hi participa Pep de la Tona (Josep Nadal). Pere Ródenas firma la producció i la gravació. El videoclip d’ElHombreViento mostra la llibreria Somnis de Paper de Benetússer després de la DANA.", "links": [["Videoclip oficial · Maldito Records", "https://www.youtube.com/watch?v=t1lvan5FRGk"], ["Retrotopia · disc complet", "https://www.youtube.com/watch?v=I6VcU3X_yXg"], ["Crèdits de «La bandera del poble»", "https://www.qobuz.com/us-en/album/la-bandera-del-poble-sociologia-animal-pep-de-la-tona/kvl19l7wffcbc"], ["«Històries Valencianes» amb Aina Koda · Guspira Records", "https://cultura.gencat.cat/web/.content/dgcc/09_Projectes/micropobles/fitxes/pdf/5276554_Ndp-Aina-Koda_Percal-catal__1703072426619.pdf#page=2"]]},
+  "fetitxe-13": {"name": "Fetitxe 13", "role": "MC", "place": "Reus", "map": "reus", "work": "No tireu bombes a les flors", "song": "No tireu bombes a les flors", "listenUrl": "https://www.youtube.com/watch?v=v0J-eBsOwzg", "locationSource": "https://www.coopula.cat/fetitxe13/", "styleSource": "https://fetitxe13.com/", "credits": ["at-versaris"], "why": "Joel Prieto, de Reus, va començar a rapejar en català amb At Versaris a «Passat, present, futur». El 2026 publica «No tireu bombes a les flors» amb COOPULA. És un disc còmic que parteix del rap i explora altres sons. Els codis QR del llibre donen accés a les cançons. Guió de Fetitxe 13, Payer Five i Máximo Pacheco Bascur. Dibuix i color de Máximo Pacheco Bascur.", "links": [["Web del disc còmic", "https://fetitxe13.com/"], ["Cartell del concert a Reus · 19/12/2026", "assets/retrats/fetitxe-13.webp"]]},
+  "statu-quoniam": {"name": "Statu Quoniam", "place": "Cardedeu", "role": "Grup de rap", "map": "cardedeu", "work": "ELS DE SEMPRE", "song": "Els de Sempre", "listenUrl": "https://www.youtube.com/watch?v=uoApZEI6law", "why": "Statu Quoniam són de Cardedeu, al Vallès Oriental. Per descobrir el grup, ens recomanen «Els de Sempre», la cançó que més s’estimen, i «Pobre perquè vols».", "styleSource": "https://radioteca.cat/p/independents_millors-moments/2025/03/19/laparador-els-de-sempre-de-statu-quoniam-sr8j0_UPPzUR8-BTLc5JUg", "locationSource": "https://radioteca.cat/p/independents_millors-moments/2025/03/19/laparador-els-de-sempre-de-statu-quoniam-sr8j0_UPPzUR8-BTLc5JUg", "extraTracks": [{"key": "pobre-perque-vols", "song": "Pobre perquè vols", "listenUrl": "https://www.youtube.com/watch?v=aRJBpeby1BE"}]},
+  "aina-koda": {"name": "Aina Koda", "role": "Rap en valencià", "place": "Polinyà de Xúquer", "map": "polinya", "locationSource": "https://www.enderrock.cat/noticia/26610/aina-koda-hem-cuidar-poble-amb-paraula", "work": "Percal", "why": "Aina Nogueroles, de Polinyà de Xúquer (la Ribera Baixa), posa la veu i escriu les lletres de «Percal» (2023), amb producció d’Agon. El 2026 presenta «La gata».", "styleSource": "https://www.enderrock.cat/noticia/26610/aina-koda-hem-cuidar-poble-amb-paraula", "song": "POLINYÀ DE XÚQUER", "listenUrl": "https://www.youtube.com/watch?v=JOywFWynBOc", "links": [["La gata · entrevista a Ràdio València", "https://cadenaser.com/comunitat-valenciana/2026/10/08/aina-koda-regresa-tras-tres-anos-con-la-gata-es-un-recopilatorio-de-vivencias-radio-valencia/"]]},
+  "ainhara": {
+    "name": "Ainhara",
+    "role": "MC",
+    "place": "Lleida",
+    "map": "lleida",
+    "locationSource": "https://www.enderrock.cat/sona9/grup/226/ainhara",
+    "work": "Rap en la Calle #015",
+    "why": "Miky.prod, autor de la base, presenta aquesta sessió de la rapera de Lleida amb l’etiqueta «boombap».",
+    "styleSource": "https://www.youtube.com/watch?v=VJVFxKLzR6Y",
+    "song": "Rap en la Calle #015",
+    "listenUrl": "https://www.youtube.com/watch?v=1d-XVhf3IlM",
+    "lyric": {
+      "song": "Buscabrega",
+      "excerpt": "Paraules buides són com brides deslligades",
+      "kind": "Vers",
+      "sourceUrl": "https://radioteca.cat/p/casa-babylon_hora-a-hora/2026/05/08/en-primicia-el-talent-amb-menys-de-1-000-oients-mensuals-Fjs8bsDtKHi3P9DFnDlUnw",
+      "listenUrl": "https://music.apple.com/us/album/buscabrega/1833723941?i=1833723945",
+      "note": "Fragment de la transcripció radiofònica de Casa Babylon."
+    }
+  },
+  "baya": {
+    "name": "Baya Baye",
+    "role": "MC",
+    "place": "Montgat",
+    "map": "montgat",
+    "locationSource": "https://www.elnacional.cat/ca/cultura/baya-baye-entrevista-victor-ballesteros-trap-catala-montgat_562161_102.html",
+    "work": "Faves tendres",
+    "why": "Baya Baye explica que buscava el so del boom bap clàssic per al disc amb Viktor Pizza. «Flames» n’és el segon tall.",
+    "styleSource": "https://www.enderrock.cat/noticia/30025/baya-baye-no-es-pot-arribar-barris-amb-musica-feta-pijos-artistes-hem-anar-contra-sistema",
+    "song": "Flames",
+    "listenUrl": "https://www.youtube.com/watch?v=X3dD4KzULaI",
+    "lyric": {
+      "song": "La mare kem va parí",
+      "excerpt": "Visc a l’hort plantant tomàquets",
+      "kind": "Vers",
+      "sourceUrl": "https://picapedrer.video.blog/2021/05/24/el-catala-i-el-rap-als-paisos-catalans/",
+      "listenUrl": "https://www.youtube.com/watch?v=CTawSXie0EQ"
+    },
+    "links": [
+      [
+        "Disc i crèdits · Viktor Pizza",
+        "https://viktorpizza.bandcamp.com/album/faves-tendres"
+      ]
+    ],
+    "extraTracks": [
+      {
+        "key": "baya-pataners",
+        "song": "Pataners",
+        "listenUrl": "https://viktorpizza.bandcamp.com/track/pataners",
+        "bandcamp": 2645081078
+      }
+    ]
+  },
+  "ciniko": {
+    "name": "Ciniko",
+    "role": "MC",
+    "place": "Alpicat",
+    "map": "alpicat",
+    "locationSource": "https://cinikoeloctavoarte.blogspot.com/p/biografia.html",
+    "work": "AUTOBIOGRAFIA DE UN ARTISTA FRACASADO",
+    "why": "El programa de hip-hop Kabina 34 identifica aquest senzill com a boom bap. La base és de Xinkoa i la veu és de Ciniko.",
+    "styleSource": "https://kabina34radio.com/ciniko-autobiografia-de-un-artista-fracasado/",
+    "song": "AUTOBIOGRAFIA DE UN ARTISTA FRACASADO",
+    "listenUrl": "https://www.youtube.com/watch?v=8aHFFPxGFkc",
+    "lyric": {
+      "excerpt": "esas rimas para mi son cantos de sirena",
+      "song": "AUTOBIOGRAFIA DE UN ARTISTA FRACASADO",
+      "sourceUrl": "https://www.hhgroups.com/letras/ciniko/sin-album/autobiografia-de-un-artista-fracasado-16063/",
+      "ca": "Per mi, aquelles rimes són cants de sirena"
+    },
+    "links": [
+      [
+        "Edició · Guspira Records",
+        "https://guspirarecords.bandcamp.com/track/autobiograf-a-de-un-artista-fracasado"
+      ]
+    ]
+  },
+  "sr-a": {
+    "name": "Sr. À",
+    "role": "MC",
+    "place": "Eivissa",
+    "map": "eivissa",
+    "locationSource": "https://www.arabalears.cat/cultura/eivissa-l-unic-territori-dels-paisos-catalans-qual-encara-li-nega-nom-catala_128_5853403.html",
+    "work": "Mecagondéu",
+    "why": "A la presentació del disc, La Deskomunal documenta la barreja de boom bap, hardcore, jazz i funk. Les lletres neixen entre Eivissa i Camarasa.",
+    "styleSource": "https://ladeskomunal.coop/agenda/sr-a/",
+    "song": "Barbaritats",
+    "listenUrl": "https://music.apple.com/es/album/barbaritats/6809454011?i=6809454018&l=ca",
+    "lyric": {
+      "song": "Barbaritats",
+      "excerpt": "Juancar / BlaBlaCar",
+      "kind": "Parella rimada",
+      "note": "Les dues paraules que Sr. À fa rimar al tall que obre Mecagondéu.",
+      "sourceUrl": "https://www.arabalears.cat/cultura/eivissa-l-unic-territori-dels-paisos-catalans-qual-encara-li-nega-nom-catala_128_5853403.html",
+      "listenUrl": "https://music.apple.com/es/album/barbaritats/6809454011?i=6809454018&l=ca"
+    }
+  },
+  "poor": {
+    "name": "Poor Tràmit",
+    "role": "MC",
+    "place": "Premià de Mar",
+    "map": "premia",
+    "locationSource": "https://www.radiorahim.cat/es/album/poor-tramit-pur/",
+    "work": "Poda",
+    "why": "A «Poda», el MC de Premià de Mar reivindica el retorn del boom bap. El segell també identifica amb aquest so l’edició de «La Fleca».",
+    "styleSource": "https://www.culturacatalana.cat/poda/",
+    "song": "Poda",
+    "listenUrl": "https://www.youtube.com/watch?v=P6mpUMr0yMI",
+    "lyric": {
+      "song": "Poda",
+      "excerpt": "Rapers de veritat no busquem dreceres",
+      "kind": "Vers",
+      "sourceUrl": "https://www.culturacatalana.cat/poda/",
+      "listenUrl": "https://www.youtube.com/watch?v=P6mpUMr0yMI"
+    },
+    "links": [
+      [
+        "Edició · Empty 6 Pack",
+        "https://empty6pack.bandcamp.com/album/la-fleca"
+      ]
+    ]
+  },
+  "hereus": {
+    "name": "Hereus del Beat",
+    "role": "Grup",
+    "place": "Terrassa",
+    "map": "terrassa",
+    "locationSource": "https://www.enderrock.cat/noticia/28374/hip-hop-dels-anys-90-hereus-beat-al-sona9-2024",
+    "work": "La caleta",
+    "why": "iCat va seleccionar «La caleta» per al programa «El boom bap del segle XXI». Hi participen els tres MC d’Hereus del Beat i Galgo Lento.",
+    "styleSource": "https://radioteca.cat/p/beats-per-minut/2022/09/17/boom-bap-del-segle-xxi-JbuDpfajWAI43ToZQZM9Fg-JbuDpfajWAI43ToZQZM9Fg",
+    "song": "La caleta",
+    "listenUrl": "https://www.youtube.com/watch?v=CIvK3fGh3MQ",
+    "lyric": {
+      "excerpt": "Anant a la caleta dins d’un cotxe de cinc",
+      "song": "La caleta",
+      "kind": "Vers del grup",
+      "sourceUrl": "https://radioteca.cat/p/sona9/2021/07/11/suzanna-la-veu-reggae-de-lhospi-o0AoksWxll3znZ5W4GdqOg"
+    },
+    "credits": [
+      "vaxx",
+      "fresko",
+      "eluss",
+      "marti"
+    ],
+    "links": [
+      [
+        "El grup i la peça · Diari de Terrassa",
+        "https://www.diarideterrassa.com/cultura-i-espectacles/2021/07/14/hereus-del-beat-la-caleta/"
+      ]
+    ]
+  },
+  "fresko": {
+    "name": "Fresko",
+    "role": "MC · Hereus del Beat",
+    "place": "Terrassa",
+    "map": "terrassa",
+    "locationSource": "https://www.enderrock.cat/noticia/28374/hip-hop-dels-anys-90-hereus-beat-al-sona9-2024",
+    "work": "La caleta · Hereus del Beat",
+    "why": "Fresko hi entra pel seu treball com a MC d’Hereus del Beat al senzill «La caleta», inclòs a la selecció de boom bap d’iCat.",
+    "styleSource": "https://radioteca.cat/p/beats-per-minut/2022/09/17/boom-bap-del-segle-xxi-JbuDpfajWAI43ToZQZM9Fg-JbuDpfajWAI43ToZQZM9Fg",
+    "song": "La caleta",
+    "listenUrl": "https://www.youtube.com/watch?v=CIvK3fGh3MQ",
+    "lyric": {
+      "song": "Contaminat",
+      "excerpt": "revolucionat cada cop més contaminat",
+      "kind": "Vers",
+      "note": "Lletra i veu de Fresko; el grup publica la transcripció al videoclip.",
+      "sourceUrl": "https://www.youtube.com/watch?v=P8VuBH1P9Zg",
+      "listenUrl": "https://www.youtube.com/watch?v=P8VuBH1P9Zg"
+    },
+    "credits": [
+      "hereus"
+    ],
+    "links": [
+      [
+        "Components i senzill · Diari de Terrassa",
+        "https://www.diarideterrassa.com/cultura-i-espectacles/2021/07/14/hereus-del-beat-la-caleta/"
+      ]
+    ]
+  },
+  "eluss": {
+    "name": "Eluss MC",
+    "role": "MC · Hereus del Beat",
+    "place": "Terrassa",
+    "map": "terrassa",
+    "locationSource": "https://www.enderrock.cat/noticia/28374/hip-hop-dels-anys-90-hereus-beat-al-sona9-2024",
+    "work": "La caleta · Hereus del Beat",
+    "why": "Eluss MC hi entra pel seu treball com a MC d’Hereus del Beat al senzill «La caleta», inclòs a la selecció de boom bap d’iCat.",
+    "styleSource": "https://radioteca.cat/p/beats-per-minut/2022/09/17/boom-bap-del-segle-xxi-JbuDpfajWAI43ToZQZM9Fg-JbuDpfajWAI43ToZQZM9Fg",
+    "song": "La caleta",
+    "listenUrl": "https://www.youtube.com/watch?v=CIvK3fGh3MQ",
+    "credits": [
+      "hereus"
+    ],
+    "links": [
+      [
+        "Components i senzill · Diari de Terrassa",
+        "https://www.diarideterrassa.com/cultura-i-espectacles/2021/07/14/hereus-del-beat-la-caleta/"
+      ]
+    ]
+  },
+  "vaxx": {
+    "name": "Vaxx",
+    "role": "MC · Hereus del Beat",
+    "place": "Terrassa",
+    "map": "terrassa",
+    "locationSource": "https://www.enderrock.cat/noticia/28374/hip-hop-dels-anys-90-hereus-beat-al-sona9-2024",
+    "work": "Aerolínies",
+    "why": "Vaxx explica que pren el boom bap dels noranta com a referència d’«Aerolínies» i que també hi explora bases sense bateria. Galgo Lento produeix el disc.",
+    "styleSource": "https://www.enderrock.cat/edr/numero581/noticia/3592",
+    "song": "Kyoto 0204",
+    "listenUrl": "https://www.youtube.com/watch?v=IXncYMmzpu4&t=114s",
+    "lyric": {
+      "song": "Kyoto 0204",
+      "excerpt": "Tothom passa pàgina i jo ni sé llegir",
+      "kind": "Vers",
+      "sourceUrl": "https://radioteca.cat/p/casa-babylon_hora-a-hora/2025/10/31/nach-el-retorn-de-la-lirica-mes-sofisticada-d4prgrAJlAEfbdCkLUDnsw",
+      "listenUrl": "https://music.amazon.com/tracks/B0FSSGY3DQ",
+      "note": "Fragment de la transcripció radiofònica de Casa Babylon."
+    },
+    "credits": [
+      "hereus",
+      "marti"
+    ],
+    "end": 208,
+    "extraTracks": [
+      {
+        "key": "vaxx-bruges",
+        "song": "Bruges 1409",
+        "listenUrl": "https://www.youtube.com/watch?v=IXncYMmzpu4",
+        "end": 114
+      }
+    ]
+  },
+  "marti": {
+    "name": "Galgo Lento",
+    "role": "Productor i veu · Hereus del Beat",
+    "place": "Terrassa",
+    "map": "terrassa",
+    "locationSource": "https://www.enderrock.cat/noticia/28374/hip-hop-dels-anys-90-hereus-beat-al-sona9-2024",
+    "work": "La caleta · Hereus del Beat",
+    "why": "Galgo Lento produeix «La caleta» i hi participa com a convidat. La peça figura a l’especial de boom bap d’iCat. També produeix «Aerolínies» de Vaxx.",
+    "styleSource": "https://radioteca.cat/p/beats-per-minut/2022/09/17/boom-bap-del-segle-xxi-JbuDpfajWAI43ToZQZM9Fg-JbuDpfajWAI43ToZQZM9Fg",
+    "song": "La caleta",
+    "listenUrl": "https://www.youtube.com/watch?v=CIvK3fGh3MQ",
+    "credits": [
+      "hereus",
+      "vaxx"
+    ],
+    "links": [
+      [
+        "Crèdits del senzill · Enderrock",
+        "https://www.enderrock.cat/noticia/23047/vent-cara-hereus-beat"
+      ],
+      [
+        "Producció d’Aerolínies · Enderrock",
+        "https://www.enderrock.cat/edr/numero581/noticia/3592"
+      ]
+    ]
+  },
+  "daltre": {
+    "name": "D’Altre Poble",
+    "role": "GRUP",
+    "place": "Bocairent i Banyeres de Mariola",
+    "map": "bocairent",
+    "locationSource": "https://valencianmusicoffice.com/en/artist/601a6555-3cb5-4cfa-8960-1eeb09c185c4",
+    "work": "Trencadís",
+    "why": "Reason (Bocairent) i Mistilo (Banyeres de Mariola) combinen boom bap, funk, lo-fi i electrònica al disc «Trencadís».",
+    "styleSource": "https://www.enderrock.cat/edrvalencia/numero54/discos",
+    "song": "El meu paper",
+    "listenUrl": "https://www.youtube.com/watch?v=HwPFQA-SuFA",
+    "lyric": {
+      "excerpt": "Posar la Petaca al mapa",
+      "song": "El meu paper",
+      "sourceUrl": "https://www.youtube.com/watch?v=HwPFQA-SuFA"
+    }
+  },
+  "blacktrack": {
+    "name": "Blacktrack",
+    "role": "DJ I PRODUCTOR",
+    "place": "Palma",
+    "map": "palma",
+    "locationSource": "https://music.amazon.com/podcasts/ff3f367a-e87d-4763-b109-dae7ce20bdb2/manifiesto",
+    "work": "SO SWEET",
+    "why": "El productor mallorquí pren com a referència el boom bap novaiorquès dels noranta a «ETERN4L». A «SO SWEET», Blacktrack produeix i Hermano L posa la veu.",
+    "styleSource": "https://mallorcamusicmagazine.com/blacktrack-alejandro-illan-4nother-rhyme-so-sweet-2025-09/",
+    "song": "SO SWEET",
+    "listenUrl": "https://www.youtube.com/watch?v=6xbAc1WRdH8"
+  },
+  "extrano-weys": {
+    "name": "Extraño Weys",
+    "role": "GRUP",
+    "place": "Barcelona",
+    "map": "barcelona",
+    "locationSource": "https://extranoweys.bandcamp.com/track/tornem-a-les-andades",
+    "work": "Tornem a les andades",
+    "why": "Rodrigo Laviña reivindica el boom bap a «Tornem a les andades». Enderrock també destaca aquest so en la seva trajectòria, d’At Versaris a Extraño Weys.",
+    "styleSource": "https://www.culturacatalana.cat/tornem-a-les-andades/",
+    "song": "Tornem a les andades",
+    "listenUrl": "https://extranoweys.bandcamp.com/track/tornem-a-les-andades",
+    "lyric": {
+      "excerpt": "Extraño Ro, ya llegó, es viejuneo y boom-bap",
+      "song": "Tornem a les andades",
+      "sourceUrl": "https://www.culturacatalana.cat/tornem-a-les-andades/",
+      "ca": "Extraño Ro ja és aquí, és de la vella escola i fa boom bap"
+    },
+    "links": [
+      [
+        "Entrevista · Enderrock",
+        "https://www.enderrock.cat/noticia/32096/rodrigo-lavina-sort-no-dic-mateix-amb-quaranta-pals-amb-vint"
+      ]
+    ],
+    "bandcamp": 3375736622
+  },
+  "at-versaris": {
+    "name": "At Versaris",
+    "role": "GRUP",
+    "place": "Sants, Sabadell i Olesa",
+    "map": "sabadell",
+    "locationSource": "https://ppf.cat/index.php/cat/artistes/at-versaris",
+    "work": "Dos és un",
+    "why": "El Guaitador musical descriu el rap del grup com a boom bap amb bases de sàmplers i destaca «Dos és un» entre els temes representatius.",
+    "styleSource": "https://www.elguaitadormusical.cat/grups/at-versaris",
+    "song": "Dos és un",
+    "listenUrl": "https://www.youtube.com/watch?v=lLCcW2Lrupo",
+    "lyric": {
+      "excerpt": "Sols, sota el dit amenaçant del control",
+      "song": "Dos és un",
+      "sourceUrl": "https://lyricstranslate.com/es/versaris-dos-%C3%A9s-un-lyrics.html"
+    }
+  }
+};
+
+const portada = [
+ ['lleida','Lleida',['ainhara','ciniko','sr-a'],'6bn6GD-duug'],
+ ['eivissa','E.I.V.I.S.S.A',['sr-a']],
+ ['galets','Pilota i Galets',['hereus','sr-a'],'NLRnSSMFyq8'],
+ ['macarrisme','Macarrisme català',['baya'],'HnQUztdHRMs']
+].map(([key,song,artists,video])=>({key,song,artists,name:artists.map(id=>fitxes[id].name).join(' · '),
+ photo:'assets/'+(video||'retrats/sr-a')+'.webp',
+ listenUrl:video?'https://www.youtube.com/watch?v='+video:'https://www.youtube.com/watch?v=eK45lXztSMI'}));
