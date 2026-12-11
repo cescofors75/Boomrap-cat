@@ -1,6 +1,7 @@
 'use strict';
 
 const portraits = {
+  "teks-meks": {"code": "031", "src": "https://i.ytimg.com/vi/h6DZqT9nApU/hqdefault.jpg", "focus": "50% 50%", "caption": "Miniatura del videoclip «JOVE GAGARIN»", "credit": "Canal de Teks Meks", "url": "https://www.youtube.com/watch?v=h6DZqT9nApU", "preview": true},
   "lins-efx": {"code": "030", "file": "lins-efx", "focus": "50% 58%", "caption": "Lins EFX en directe"},
   "acros": {"code": "029", "src": "https://i.ytimg.com/vi/ZHxJ19jQhFA/hqdefault.jpg", "focus": "50% 50%", "caption": "Miniatura del videoclip «Rosa de foc»", "credit": "Canal ACROS VSC", "url": "https://www.youtube.com/watch?v=ZHxJ19jQhFA", "preview": true},
   "97onzas": {"code": "026", "src": "https://i.ytimg.com/vi/QTGBE22hDnA/hqdefault.jpg", "focus": "50% 50%", "caption": "Miniatura del videoclip «NoSleep»", "credit": "Canal de 97onzas", "url": "https://www.youtube.com/watch?v=QTGBE22hDnA", "preview": true},

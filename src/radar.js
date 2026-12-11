@@ -3,6 +3,7 @@
   const agenda = document.getElementById('radar-content');
   const sceneMap = document.getElementById('scene-map');
   const cities = {
+    "sant-cugat": {"name": "Sant Cugat del Vallès", "region": "Vallès Occidental", "lon": 2.0853, "lat": 41.4706, "offset": [-57, -3], "context": "Teks Meks figura al directori musical de La Pua. El punt indica el seu vincle amb l’escena de Sant Cugat, no el lloc de naixement.", "source": ["Directori de La Pua · Ajuntament de Sant Cugat", "https://centresculturals.santcugat.cat/arxius/document/4952/arxiu/wip_directori_la_pua_v6_compressed_compressed.pdf#page=36"]},
     "sant-antoni-de-vilamajor": {name:"Sant Antoni de Vilamajor",region:"Vallès Oriental",lon:2.4012202,lat:41.6735604},
   "el-pont-de-suert": {"name": "El Pont de Suert", "region": "Alta Ribagorça", "lon": 0.7417, "lat": 42.4082, "offset": [0, -8], "context": "El Pont de Suert és el lloc d’origen que Lins EFX ha triat per al mapa."},
   "vic": {"name": "Vic", "region": "Osona", "lon": 2.255, "lat": 41.93, "offset": [-25, -32], "context": "Vic és un dels municipis d’origen dels membres de 97onzas, juntament amb Sant Hipòlit de Voltregà, Ripoll i Banyoles.", "source": ["Entrevista a 97onzas · Enderrock", "https://www.enderrock.cat/edr/numero606/noticia/3905/p20"]},
