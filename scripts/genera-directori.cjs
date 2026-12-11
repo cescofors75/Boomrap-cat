@@ -7,6 +7,7 @@ const root = path.join(__dirname, '..', 'src');
 const origin = 'https://boomrap-cat.vercel.app';
 const check = process.argv.includes('--check');
 const { fitxes, portada } = vm.runInNewContext(fs.readFileSync(path.join(root, 'rimes.js'), 'utf8') + '\n;({fitxes,portada});', {}, {timeout: 1000});
+const portraits = vm.runInNewContext(fs.readFileSync(path.join(root, 'retrats.js'), 'utf8') + '\n;portraits;', {}, {timeout: 1000});
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const route = id => {
   if (!/^[a-z0-9-]+$/.test(id)) throw new Error('Àlies incorrecte: ' + id);
@@ -93,10 +94,14 @@ for (const [id,f] of artists) {
     {'@type':'ListItem',position:2,name:'Artistes',item:origin+'/artistes'},
     {'@type':'ListItem',position:3,name:f.name,item:canonical}
   ]};
+  const photo=portraits[id];
+  const figure=photo?.directory && /^[a-z0-9-]+$/.test(photo.file)
+    ? '<figure style="margin:.75rem 0"><img src="/assets/retrats/'+photo.file+'.webp" alt="'+esc(f.name)+'" style="display:block;width:100%;height:auto" decoding="async"><figcaption>'+esc(photo.caption)+'</figcaption></figure>'
+    : '';
   const play=external('Escolta «'+f.song+'»',f.listenUrl);
   const body=`<nav class="directory-nav" aria-label="Ruta de navegació"><a href="/">Portada</a><a href="/artistes">Artistes</a><span aria-current="page">${name}</span></nav>
 <section class="intro profile-intro"><p class="eyebrow">FITXA D’ARTISTA · ${esc(displayRole(f))}</p><h1>${name}</h1><p>${place}</p></section>
-<section class="fitxa-seo"><h2>Obra de referència</h2><p>${esc(f.work)}</p><p>${esc(f.why)}</p><p class="main-play">${play}</p>${linkList(themes)}</section>
+<section class="fitxa-seo"><h2>Obra de referència</h2>${figure}<p>${esc(f.work)}</p><p>${esc(f.why)}</p><p class="main-play">${play}</p>${linkList(themes)}</section>
 ${related.length ? '<section class="fitxa-seo"><h2>Fitxes relacionades</h2>'+linkList(related)+'</section>' : ''}
 ${sources.length ? '<section class="fitxa-seo"><h2>Fonts i enllaços</h2>'+linkList(sources)+'</section>' : ''}
 <nav class="directory-nav" aria-label="Fitxa al fanzín"><a href="/#${id}">Obre la fitxa al fanzín i vota</a><a href="/#mapa-${esc(f.map)}">Veure al mapa</a><a href="/#emissora">Emissora</a></nav>`;
