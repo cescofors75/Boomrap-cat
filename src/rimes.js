@@ -170,11 +170,11 @@ const fitxes = {
     "place": "Terrassa",
     "map": "terrassa",
     "locationSource": "https://www.enderrock.cat/noticia/28374/hip-hop-dels-anys-90-hereus-beat-al-sona9-2024",
-    "work": "La caleta · Hereus del Beat",
-    "why": "Fresko hi entra pel seu treball com a MC d’Hereus del Beat al senzill «La caleta», inclòs a la selecció de boom bap d’iCat.",
+    "work": "Contaminat (2020)",
+    "why": "Fresko posa la lletra i la veu a «Contaminat» (2020), publicat al canal d’Hereus del Beat. Amb el grup també participa a «La caleta», inclosa a la selecció de boom bap d’iCat.",
     "styleSource": "https://radioteca.cat/p/beats-per-minut/2022/09/17/boom-bap-del-segle-xxi-JbuDpfajWAI43ToZQZM9Fg-JbuDpfajWAI43ToZQZM9Fg",
-    "song": "La caleta",
-    "listenUrl": "https://www.youtube.com/watch?v=CIvK3fGh3MQ",
+    "song": "Contaminat",
+    "listenUrl": "https://www.youtube.com/watch?v=P8VuBH1P9Zg",
     "lyric": {
       "song": "Contaminat",
       "excerpt": "revolucionat cada cop més contaminat",
@@ -187,6 +187,10 @@ const fitxes = {
       "hereus"
     ],
     "links": [
+      [
+        "«La caleta» · Hereus del Beat",
+        "https://www.youtube.com/watch?v=CIvK3fGh3MQ"
+      ],
       [
         "Components i senzill · Diari de Terrassa",
         "https://www.diarideterrassa.com/cultura-i-espectacles/2021/07/14/hereus-del-beat-la-caleta/"
