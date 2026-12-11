@@ -204,15 +204,19 @@ const fitxes = {
     "place": "Terrassa",
     "map": "terrassa",
     "locationSource": "https://www.enderrock.cat/noticia/28374/hip-hop-dels-anys-90-hereus-beat-al-sona9-2024",
-    "work": "La caleta · Hereus del Beat",
-    "why": "Eluss MC hi entra pel seu treball com a MC d’Hereus del Beat al senzill «La caleta», inclòs a la selecció de boom bap d’iCat.",
-    "styleSource": "https://radioteca.cat/p/beats-per-minut/2022/09/17/boom-bap-del-segle-xxi-JbuDpfajWAI43ToZQZM9Fg-JbuDpfajWAI43ToZQZM9Fg",
-    "song": "La caleta",
-    "listenUrl": "https://www.youtube.com/watch?v=CIvK3fGh3MQ",
+    "work": "Pinso (2026)",
+    "why": "Eluss MC posa la lletra i la veu a «Pinso» (2026), publicat al canal d’Hereus del Beat. Galgo Lento en firma la producció i la gravació; càmera de Delirium Visuals.",
+    "styleSource": "https://www.youtube.com/watch?v=xF7mLrilNo8",
+    "song": "Pinso",
+    "listenUrl": "https://www.youtube.com/watch?v=xF7mLrilNo8",
     "credits": [
       "hereus"
     ],
     "links": [
+      [
+        "«La caleta» · Hereus del Beat",
+        "https://www.youtube.com/watch?v=CIvK3fGh3MQ"
+      ],
       [
         "Components i senzill · Diari de Terrassa",
         "https://www.diarideterrassa.com/cultura-i-espectacles/2021/07/14/hereus-del-beat-la-caleta/"
@@ -258,16 +262,20 @@ const fitxes = {
     "place": "Terrassa",
     "map": "terrassa",
     "locationSource": "https://www.enderrock.cat/noticia/28374/hip-hop-dels-anys-90-hereus-beat-al-sona9-2024",
-    "work": "La caleta · Hereus del Beat",
-    "why": "Galgo Lento produeix «La caleta» i hi participa com a convidat. La peça figura a l’especial de boom bap d’iCat. També produeix «Aerolínies» de Vaxx.",
-    "styleSource": "https://radioteca.cat/p/beats-per-minut/2022/09/17/boom-bap-del-segle-xxi-JbuDpfajWAI43ToZQZM9Fg-JbuDpfajWAI43ToZQZM9Fg",
-    "song": "La caleta",
-    "listenUrl": "https://www.youtube.com/watch?v=CIvK3fGh3MQ",
+    "work": "COPILOT (2024)",
+    "why": "Galgo Lento signa la producció de «KENDALL ROY FREESTYLE», del seu disc «COPILOT» (2024). Mescla i màster: Aleix Iglesias. Amb Hereus del Beat produeix «La caleta» i hi participa com a convidat. També produeix «Aerolínies» de Vaxx.",
+    "styleSource": "https://www.youtube.com/watch?v=qxAmIwT_Drw",
+    "song": "KENDALL ROY FREESTYLE",
+    "listenUrl": "https://www.youtube.com/watch?v=qxAmIwT_Drw",
     "credits": [
       "hereus",
       "vaxx"
     ],
     "links": [
+      [
+        "«La caleta» · Hereus del Beat",
+        "https://www.youtube.com/watch?v=CIvK3fGh3MQ"
+      ],
       [
         "Crèdits del senzill · Enderrock",
         "https://www.enderrock.cat/noticia/23047/vent-cara-hereus-beat"
