@@ -21,3 +21,26 @@
 .buda-backissue { margin:.35rem 0; border-top:1px dashed currentColor; }
 .buda-sheet { width:min(100%,650px); height:auto; display:block; }
 @media(max-width:620px) { .buda-panels { grid-template-columns:minmax(0,1fr); } }
+
+:root[data-edition="fanzin"] .print-brand-row {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;
+  gap:clamp(.3rem,1.8vw,1.4rem);
+}
+.buda-jump {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:.25rem;
+  min-height:44px;
+  min-width:44px;
+  padding:0 .4rem;
+  color:#9e2119;
+  font:700 clamp(.82rem,1.5vw,1rem)/1.2 var(--mono,monospace);
+  text-decoration:underline;
+  text-underline-offset:.2em;
+  white-space:nowrap;
+}
+.buda-jump:is(:hover,:focus-visible) { color:#18140f; }
+.buda-jump:focus-visible { outline:2px solid currentColor; outline-offset:2px; }
