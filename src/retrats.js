@@ -166,8 +166,8 @@ function artistCard(id) {
   const f = fitxes[id], photo = portraits[id];
   const card = el('article','',{class:'artist-card'});
   const link = el('a','',{href:'/artistes/'+encodeURIComponent(id),'data-person':id,class:'artist-link'});
-  const shot = (photo.file || photo.src) ? photoWindow(photo) : el('span',f.name,{class:'archive-shot type-photo','aria-hidden':'true'});
-  shot.append(el('span','BR / '+photo.code,{class:'card-code'}));
+  const shot = (photo?.file || photo?.src) ? photoWindow(photo) : el('span',f.name,{class:'archive-shot type-photo','aria-hidden':'true'});
+  if (photo?.code) shot.append(el('span','BR / '+photo.code,{class:'card-code'}));
   const slip=el('span','',{class:'card-slip'});
   const title=el('span','',{class:'card-title'});
   title.append(el('strong',f.name),el('small',f.place+' · '+f.role));
