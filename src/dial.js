@@ -5,6 +5,7 @@
   // Keep the four editorial picks first and play shared recordings only once.
   const primary = Array.from(document.querySelectorAll('.cue [data-track]'), b => b.dataset.track);
   const ids = [...new Set([...primary, ...catalog])];
+  get('talls').replaceChildren();
   portada.forEach((t,i)=>{
     const b=el('button','',{type:'button','data-track':t.key,class:'tall'});
     const art=el('span','',{class:'tall-art','aria-hidden':'true'});

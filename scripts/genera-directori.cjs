@@ -5,6 +5,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 const root = path.join(__dirname, '..', 'src');
 const origin = 'https://boomrap-cat.vercel.app';
+const { cities, events } = require('../src/radar.js');
 const check = process.argv.includes('--check');
 const { fitxes, portada } = vm.runInNewContext(fs.readFileSync(path.join(root, 'rimes.js'), 'utf8') + '\n;({fitxes,portada});', {}, {timeout: 1000});
 const portraits = vm.runInNewContext(fs.readFileSync(path.join(root, 'retrats.js'), 'utf8') + '\n;portraits;', {}, {timeout: 1000});
@@ -20,7 +21,7 @@ const external = (label, href) => {
 };
 const artists = Object.entries(fitxes).sort((a,b) => a[1].name.localeCompare(b[1].name,'ca'));
 const displayRole = f => f.role === 'GRUP' ? 'Grup' : f.role;
-const siteNav = '<nav class="directory-nav" aria-label="Més seccions de Boomrap.cat"><a href="/#emissora">Emissora</a><a href="/#mapa">Mapa</a><a href="/#agenda">Agenda</a><a href="/connexions">Connexions</a></nav>';
+const siteNav = '<nav class="directory-nav" aria-label="Més seccions de Boomrap.cat"><a href="/#emissora">Emissora</a><a href="/mapa">Mapa</a><a href="/agenda">Agenda</a><a href="/rap-en-catala">Guia d’escolta</a><a href="/connexions">Connexions</a></nav>';
 function layout({title, description, href, body, json}) {
   const url = origin + href;
   const data = json ? `<script type="application/ld+json">${JSON.stringify(json).replace(/</g,'\\u003c')}</script>` : '';
@@ -78,7 +79,9 @@ for (const [id,f] of artists) {
   const href=route(id), canonical=origin+href;
   const name=esc(f.name), place=esc(f.place);
   const title=f.name+' · '+f.place+' | Boomrap.cat';
-  const description=f.name+' · '+displayRole(f)+' · '+f.place+'. Escolta «'+f.song+'» i descobreix la seva fitxa a Boomrap.cat.';
+  const lead=f.name+' · '+displayRole(f)+' · '+f.place+'. Escolta «'+f.song+'».';
+  const context=f.why?.split(/(?<=[.!?])\s+/)[0] || '';
+  const description=context && (lead+' '+context).length <= 185 ? lead+' '+context : lead;
   const versions = [...portada.filter(t=>t.artists.includes(id)), ...f.extraTracks||[]];
   const seen = new Set([f.listenUrl]);
   function unique([label,url]) {
@@ -107,10 +110,70 @@ ${sources.length ? '<section class="fitxa-seo"><h2>Fonts i enllaços</h2>'+linkL
 <nav class="directory-nav" aria-label="Fitxa al fanzín"><a href="/#${id}">Obre la fitxa al fanzín i vota</a><a href="/#mapa-${esc(f.map)}">Veure al mapa</a><a href="/#emissora">Emissora</a></nav>`;
   save(href.slice(1)+'/index.html',layout({title,description,href,body,json}));
 }
+const places = Object.entries(cities).map(([id,city]) => [id,city,artists.filter(([,f])=>f.map===id)])
+  .filter(([, , people])=>people.length).sort((a,b)=>a[1].name.localeCompare(b[1].name,'ca'));
+for (const [,f] of artists) if (!Object.hasOwn(cities,f.map)) throw new Error('Localització desconeguda: '+f.map);
+const byDate = [...events].sort((a,b)=>b.date.localeCompare(a.date));
+const dateFmt = new Intl.DateTimeFormat('ca-ES',{dateStyle:'long',timeZone:'UTC'});
+const showTitle = event => event.title.replaceAll('&amp;','&');
+const showDate = event => dateFmt.format(new Date(event.date+'T12:00:00Z'));
+const placeLinks = people => people.map(([id,f])=>`<a href="${route(id)}">${esc(f.name)}</a>`);
+const crumbs = (name,href) => ({'@context':'https://schema.org','@type':'BreadcrumbList','itemListElement':[
+  {'@type':'ListItem',position:1,name:'Boomrap.cat',item:origin+'/'},
+  {'@type':'ListItem',position:2,name,item:origin+href}
+]});
+const placeDir = places.map(([id,city,people])=>`<li><h2>${esc(city.name)}</h2><p>${esc(city.region)}</p><p>${placeLinks(people).join(' · ')}</p>${city.context ? '<p>'+esc(city.context)+'</p>' : ''}<a href="/#mapa-${esc(id)}">Obre ${esc(city.name)} al mapa interactiu</a></li>`).join('\n');
+save('mapa/index.html',layout({
+  title:'Mapa del rap en català als Països Catalans | Boomrap.cat',
+  description:'Explora l’escena del rap en català per localitats als Països Catalans. Troba les fitxes dels artistes, els temes i el seu vincle amb el territori.',
+  href:'/mapa',json:crumbs('Mapa del rap','/mapa'),
+  body:`<section class="intro"><p class="eyebrow">RAP DELS PAÏSOS CATALANS</p><h1>Mapa del rap<span>.</span></h1><p>Artistes per localitats. Els punts indiquen un vincle amb l’escena: no sempre són el lloc de naixement.</p></section>
+  <nav class="directory-nav" aria-label="Explora Boomrap.cat"><a href="/#mapa">Obre el mapa interactiu</a><a href="/artistes">Directori d’artistes</a><a href="/agenda">Agenda</a></nav>
+  <ul class="directory">${placeDir}</ul>`
+}));
+const dateRows = byDate.map(event=>`<article class="fitxa-seo" id="${esc(event.id)}"><h2>${esc(showTitle(event))}</h2><p><time datetime="${esc(event.date+(event.time?'T'+event.time:''))}">${esc(showDate(event))}${event.time?' · '+esc(event.time)+' h':''}</time> · ${esc(cities[event.city].name)} · ${esc(event.venue)}</p><p>${esc(event.note)}</p>${linkList(event.sources.filter(([,url])=>url.startsWith('https://')).map(([label,url])=>external(label,url)))}<p><a href="/#e-${esc(event.id)}">Veure a l’agenda interactiva</a></p></article>`).join('\n');
+save('agenda/index.html',layout({
+  title:'Agenda de rap en català: concerts i sessions | Boomrap.cat',
+  description:'Consulta les dates, sales, localitats i fonts de concerts i sessions de rap dels Països Catalans. Hi trobaràs cites publicades i passades.',
+  href:'/agenda',json:crumbs('Agenda de rap','/agenda'),
+  body:`<section class="intro"><p class="eyebrow">CONCERTS I SESSIONS</p><h1>Agenda de rap<span>.</span></h1><p>Cartellera i arxiu de cites de Boomrap.cat. Les hores són locals; consulta l’organització abans d’anar-hi.</p></section>
+  <nav class="directory-nav" aria-label="Explora Boomrap.cat"><a href="/#agenda">Obre el calendari interactiu</a><a href="/mapa">Mapa del rap</a><a href="/artistes">Directori d’artistes</a></nav>
+  ${dateRows}`
+}));
+const guidePicks = [
+  ['ainhara', 'Ponent', portada.find(t=>t.key==='lleida'), 'Comença amb tres veus al mateix tema: Ainhara, Ciniko i Sr. À. Si és el primer cop que sents Ainhara, la seva fitxa també et porta a una sessió amb una base de Miky.prod.'],
+  ['vaxx', 'Vallès Occidental', null, 'Per seguir amb el boomrap dels noranta, ves cap a Terrassa. A «Aerolínies», Vaxx també fa lloc a bases sense bateria, amb Galgo Lento a la producció.'],
+  ['aina-koda', 'La Ribera Baixa', null, 'Un tema que porta el nom del poble de l’artista. Si vols estirar el fil després d’escoltar-lo, a la fitxa hi tens «Percal», amb les lletres d’Aina Koda i producció d’Agon.'],
+  ['manyacaes', 'Alacant', null, 'És el tema que el mateix manyacaes ens va recomanar per entrar a la seva música. Si t’interessa com hi sona la parla del sud valencià, segueix amb «mots perduts dels meus avantpassats».'],
+  ['pode', 'Mallorca', null, 'Una manera d’arribar a la música de Pode a través d’un altre productor: la fitxa recull la versió de «Sortides i Arribades» que va remesclar BLACKTRACK.'],
+  ['sr-a', 'Eivissa', portada.find(t=>t.key==='eivissa'), 'De Mallorca a Eivissa, torna a aparèixer Sr. À, ara en solitari. La seva fitxa també recull «Barbaritats», un altre punt d’entrada a l’obra que escriu entre Eivissa i Camarasa.'],
+];
+const guideRows = guidePicks.map(([id,region,track,note])=>{
+  const f=fitxes[id], t=track || {song:f.song,name:f.name,listenUrl:f.listenUrl};
+  return `<article class="fitxa-seo"><p class="eyebrow">${esc(region)}</p><h2>${esc(t.song)} · ${esc(t.name)}</h2><p>${esc(note)}</p><p class="main-play">${external('Escolta «'+t.song+'»',t.listenUrl)}</p><p><a href="${route(id)}">Fitxa de ${esc(f.name)} i crèdits</a></p></article>`;
+}).join('\n');
+save('rap-en-catala/index.html',layout({
+  title:'Rap en català: sis temes per començar | Boomrap.cat',
+  description:'Sis temes per descobrir el rap en català, de Lleida a Eivissa, passant pel Vallès, la Ribera Baixa, Alacant i Mallorca. Amb enllaços i crèdits.',
+  href:'/rap-en-catala',json:crumbs('Rap en català: guia d’escolta','/rap-en-catala'),
+  body:`<section class="intro"><p class="eyebrow">GUIA D’ESCOLTA DE BOOMRAP.CAT</p><h1>Rap en català: per on començar<span>?</span></h1><p>Sis temes per entrar-hi. Comença per Lleida si vols sentir tres veus sobre una mateixa base, o per «manyaco360» si vols anar directament a una veu d’Alacant.</p></section>
+  <nav class="directory-nav" aria-label="Explora Boomrap.cat"><a href="/artistes">Directori d’artistes</a><a href="/mapa">Mapa del rap</a><a href="/#emissora">Emissora</a><a href="/agenda">Agenda</a></nav>
+  ${guideRows}`
+}));
 const home = fs.readFileSync(path.join(root,'index.html'),'utf8');
 const fallback = artists.map(([id,f])=>`<article><h3><a href="${route(id)}">${esc(f.name)}</a></h3><p>${esc(f.place)} · ${esc(f.work)}</p>${external('Escolta «'+f.song+'»',f.listenUrl)}</article>`).join('\n');
 const marker = /(<div id="hero-cards" [^>]+>)[\s\S]*?(<\/div>\n <p id="catalog-empty")/;
 if (!marker.test(home)) throw new Error('Falta el catàleg HTML inicial');
-save('index.html',home.replace(marker,(_,a,b)=>a+'\n'+fallback+'\n'+b));
-const locations=['/','/artistes','/connexions',...artists.map(([id])=>route(id))];
+const mapFallback = linkList(places.map(([,city,people])=>`<strong>${esc(city.name)}</strong>: ${placeLinks(people).join(' · ')}`));
+const agendaFallback = linkList(byDate.map(event=>`<time datetime="${esc(event.date)}">${esc(showDate(event))}</time> · <a href="/agenda#${esc(event.id)}">${esc(showTitle(event))}</a> · ${esc(cities[event.city].name)}`));
+const trackFallback = linkList(portada.map(t=>external(t.song+' · '+t.name,t.listenUrl)));
+function setFallback(html,id,content) {
+  const re=new RegExp('(<!--seo-'+id+':start-->)[\\s\\S]*?(<!--seo-'+id+':end-->)');
+  if (!re.test(html)) throw new Error('Falta el bloc HTML inicial: '+id);
+  return html.replace(re,(_,a,b)=>a+content+b);
+}
+let homeHtml=home.replace(marker,(_,a,b)=>a+'\n'+fallback+'\n'+b);
+for (const [id,content] of [['map',mapFallback],['agenda',agendaFallback],['tracks',trackFallback]]) homeHtml=setFallback(homeHtml,id,content);
+save('index.html',homeHtml);
+const locations=['/','/artistes','/connexions','/mapa','/agenda','/rap-en-catala',...artists.map(([id])=>route(id))];
 save('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+locations.map(url=>'  <url><loc>'+origin+url+'</loc></url>').join('\n')+'\n</urlset>\n');

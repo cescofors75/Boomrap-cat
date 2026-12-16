@@ -1,0 +1,79 @@
+'use strict';
+
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const root = path.join(__dirname, '..', 'src');
+const read = file => fs.readFileSync(path.join(root,file),'utf8');
+
+const sitemap = [...read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>new URL(m[1]));
+assert(sitemap.length > 3);
+const origin = sitemap[0].origin;
+const routes = new Set(sitemap.map(url=>url.pathname));
+assert.equal(routes.size,sitemap.length);
+for (const route of ['/','/artistes','/mapa','/agenda','/rap-en-catala','/connexions']) assert(routes.has(route), route);
+assert(!routes.has('/cinta/01'));
+assert(read('robots.txt').includes('Sitemap: '+origin+'/sitemap.xml'));
+const titles = new Set(), descriptions = new Set();
+for (const url of sitemap) {
+  assert.equal(url.origin,origin);
+  assert.equal(url.protocol,'https:');
+  const page = read(path.join(url.pathname,'index.html'));
+  const [,title] = page.match(/<title>([^<]+)<\/title>/i) || [];
+  const [,description] = page.match(/<meta name="description" content="([^"]+)"/i) || [];
+  assert(title && description && !titles.has(title) && !descriptions.has(description), url.href);
+  titles.add(title); descriptions.add(description);
+  assert.equal((page.match(/<h1(?:\s|>)/gi)||[]).length,1,url.href);
+  assert(page.includes('<link rel="canonical" href="'+url.href+'">'),url.href);
+  assert(!page.match(/<meta name="robots"[^>]+noindex/i),url.href);
+  for (const [,json] of page.matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g)) JSON.parse(json);
+  for (const [,href] of page.matchAll(/<a\b[^>]*\bhref="(\/[^"]*)"[^>]*>/g)) {
+    const target=new URL(href.replaceAll('&amp;','&'),origin);
+    assert(routes.has(target.pathname) || fs.existsSync(path.join(root,target.pathname)), url.pathname+' → '+target.pathname);
+  }
+}
+assert.match(read('cinta/01/index.html'), /<meta name="robots"[^>]+noindex/i);
+
+const html=read('index.html');
+assert.match(html,/<!--seo-map:start-->[\s\S]+?<a href="\/artistes\/es-pera">/);
+assert.match(html,/<!--seo-agenda:start-->[\s\S]+?<time datetime=/);
+assert.match(html,/<!--seo-tracks:start-->[\s\S]+?<a href="https:\/\/www.youtube.com/);
+
+const elements = new Map(), documentListeners = {};
+function element(tag) {
+  return {tag, id:tag, textContent:'', value:'', attributes:{}, children:[], hidden:false,
+    parentElement:null, style:{}, dataset:{}, classList:{contains:()=>false,add(){},remove(){}},
+    firstElementChild:{}, lastElementChild:{},
+    append(...nodes){this.children.push(...nodes)}, add(node){this.children.push(node)},
+    replaceChildren(...nodes){this.children=nodes},
+    setAttribute(k,v){this.attributes[k]=v}, hasAttribute(k){return Object.hasOwn(this.attributes,k)},
+    addEventListener(){}, focus(){}, scrollIntoView(){}, insertAdjacentHTML(_where, markup){this.innerHTML+=markup}};
+}
+function get(id) { if(!elements.has(id))elements.set(id,element(id));return elements.get(id); }
+get('player').hidden=true;
+get('talls').children.push('fallback');
+const context=vm.createContext({
+  document:{getElementById:get,createElement:element,querySelectorAll:()=>[],body:element('body'),
+    addEventListener(name,fn){(documentListeners[name]??=[]).push(fn)}},
+  window:{addEventListener(){}}, location:{hash:'#es-pera'}, paintVote(){}, URL, URLSearchParams,
+  Option:function(label,value){Object.assign(this,{label,value})}
+});
+for (const file of ['rimes','retrats','app','dial']) vm.runInContext(read(file+'.js'),context,{filename:file});
+assert.equal(get('hero-cards').children.length,[...routes].filter(route=>route.startsWith('/artistes/')).length);
+assert.equal(get('nom-fitxa').textContent,'ES-PERA');
+assert(get('profile-photo').hidden);
+assert(get('hero-cards').children.some(card=>card.children[0].children[0].children.some(img=>img.attributes.src?.includes('aina-koda'))));
+assert.equal(get('talls').children.length,4,'The dial replaces, not duplicates, static track links');
+assert.match(get('station-pick').children[0].label,/Lleida/);
+for (const fn of documentListeners.click) fn({target:{closest:s=>s==='button'?get('dial-play'):null}});
+assert(!get('player').hidden);
+assert.match(get('frame').children[0].src,/6bn6GD-duug/);
+for (const fn of documentListeners.click) fn({target:{closest:s=>s==='button'?get('dial-play'):null}});
+assert(get('player').hidden);
+context.location.hash='#mapa-el-raval';
+vm.runInContext(read('radar.js'),context,{filename:'radar'});
+assert.match(get('scene-map').innerHTML,/data-city="el-raval" aria-pressed="true"/);
+assert.match(get('scene-map').innerHTML,/data-person="es-pera">ES-PERA/);
+assert.match(get('radar-content').innerHTML,/Hores locals/);
+console.log(sitemap.length+' URLs, metadata and local map/catalog/dial interactions verified.');

@@ -1,7 +1,5 @@
 (() => {
   'use strict';
-  const agenda = document.getElementById('radar-content');
-  const sceneMap = document.getElementById('scene-map');
   const cities = {
     "sant-cugat": {"name": "Sant Cugat del Vallès", "region": "Vallès Occidental", "lon": 2.0853, "lat": 41.4706, "offset": [-57, -3], "context": "Teks Meks figura al directori musical de La Pua. El punt indica el seu vincle amb l’escena de Sant Cugat, no el lloc de naixement.", "source": ["Directori de La Pua · Ajuntament de Sant Cugat", "https://centresculturals.santcugat.cat/arxius/document/4952/arxiu/wip_directori_la_pua_v6_compressed_compressed.pdf#page=36"]},
     "sant-antoni-de-vilamajor": {name:"Sant Antoni de Vilamajor",region:"Vallès Oriental",lon:2.4012202,lat:41.6735604},
@@ -164,10 +162,6 @@
     ]
   }
 };
-  for (const [id, artist] of Object.entries(fitxes)) {
-    const city = cities[artist.map];
-    (city.people ??= []).push([id, artist.name]);
-  }
   const events = [
     {
       id:'astral-radio',title:'Astral Radio + Thisorder',date:'2026-12-05',time:'01:00',
@@ -193,6 +187,17 @@
   ,{"id": "fetitxe-reus", "title": "Fetitxe 13 · 15 anys · No tireu bombes a les flors", "date": "2026-12-19", "time": "21:30", "venue": "Lo Submarino", "city": "reus", "note": "Portes a les 21 h. Concert a les 21.30 h amb banda, DJ i convidats. Festa a les 23.30 h. Carrer de Granollers, 11. Anticipada 13 € · taquilla 16 €.", "poster": "assets/fetitxe-13-reus.jpg", "sources": [["Cartell complet", "assets/fetitxe-13-reus.jpg"], ["Disc còmic", "https://fetitxe13.com/"]]}
   ,{"id": "chypers-reus", "title": "Chypers: Rap One Shot &amp; Showcase", "date": "2027-02-12", "venue": "Absenta Club", "city": "reus", "note": "Mostra de rap i gravació d’un cypher en directe amb Ainhara (Marginal Krew), PKAS, Diana Chamaqueen, Ninetta i Ari Guada. Carrer d’Aleus, 2.", "sources": [["Programa i cartell · ReusRap", "https://reusrap.com/eventos1/chypers/"]]}
   ];
+  // The static directory uses the same documented places and events as the interactive map.
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = { cities, events };
+    return;
+  }
+  const agenda = document.getElementById('radar-content');
+  const sceneMap = document.getElementById('scene-map');
+  for (const [id, artist] of Object.entries(fitxes)) {
+    const city = cities[artist.map];
+    (city.people ??= []).push([id, artist.name]);
+  }
   const today = new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Madrid',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
   const upcoming = events.filter(event=>event.date >= today);
   const months = ['GEN','FEB','MAR','ABR','MAI','JUN','JUL','AGO','SET','OCT','NOV','DES'];
