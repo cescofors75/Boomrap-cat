@@ -13,7 +13,7 @@ const origin = sitemap[0].origin;
 assert.equal(origin,'https://boomrap.cat');
 const routes = new Set(sitemap.map(url=>url.pathname));
 assert.equal(routes.size,sitemap.length);
-for (const route of ['/','/artistes','/mapa','/agenda','/rap-en-catala','/connexions']) assert(routes.has(route), route);
+for (const route of ['/','/artistes','/mapa','/agenda','/rap-en-catala','/connexions','/actualitat']) assert(routes.has(route), route);
 assert(!routes.has('/cinta/01'));
 assert(read('robots.txt').includes('Sitemap: '+origin+'/sitemap.xml'));
 const titles = new Set(), descriptions = new Set();
@@ -37,6 +37,11 @@ for (const url of sitemap) {
 assert.match(read('cinta/01/index.html'), /<meta name="robots"[^>]+noindex/i);
 
 const html=read('index.html');
+assert.match(html, /<nav class="station-nav"[^>]*>[^\n]*<a href="\/actualitat">Actualitat<\/a>/);
+const news=read('actualitat/index.html');
+assert.match(news, /<article class="card news-card" id="sr-a-mecagondeu">/);
+assert.match(news, /href="https:\/\/youtu\.be\/IEjC8f5mtFE"/);
+assert.doesNotMatch(news, /<iframe\b|(?:src|srcset)="https?:\/\//i);
 assert.match(html,/<!--seo-map:start-->[\s\S]+?<a href="\/artistes\/es-pera">/);
 assert.match(html,/<!--seo-agenda:start-->[\s\S]+?<time datetime=/);
 assert.match(html,/<!--seo-tracks:start-->[\s\S]+?<a href="https:\/\/www.youtube.com/);

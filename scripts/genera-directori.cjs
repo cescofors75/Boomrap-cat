@@ -176,5 +176,5 @@ function setFallback(html,id,content) {
 let homeHtml=home.replace(marker,(_,a,b)=>a+'\n'+fallback+'\n'+b);
 for (const [id,content] of [['map',mapFallback],['agenda',agendaFallback],['tracks',trackFallback]]) homeHtml=setFallback(homeHtml,id,content);
 save('index.html',homeHtml);
-const locations=['/','/artistes','/connexions','/mapa','/agenda','/rap-en-catala',...artists.map(([id])=>route(id))];
+const locations=['/','/artistes','/connexions','/mapa','/agenda','/rap-en-catala','/actualitat',...artists.map(([id])=>route(id))];
 save('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+locations.map(url=>'  <url><loc>'+origin+url+'</loc></url>').join('\n')+'\n</urlset>\n');
