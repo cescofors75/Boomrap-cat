@@ -23,3 +23,5 @@ Obre http://localhost:8000. La web és estàtica, sense dependències ni pas de 
 Vercel: projecte `boomrap-cat`, framework **Other**, directori de sortida `src`. La branca de producció és `main`.
 
 Els crèdits dels artistes i dels materials es mantenen a la web. El repositori públic no concedeix permisos de reutilització sobre fotos, il·lustracions o àudio de tercers.
+
+El domini canònic és `https://boomrap.cat`. El subdomini històric de Vercel continua accessible; els vots locals viuen al navegador i es mantenen separats per domini.

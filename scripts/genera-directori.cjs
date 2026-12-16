@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const root = path.join(__dirname, '..', 'src');
-const origin = 'https://boomrap-cat.vercel.app';
+const origin = 'https://boomrap.cat';
 const { cities, events } = require('../src/radar.js');
 const check = process.argv.includes('--check');
 const { fitxes, portada } = vm.runInNewContext(fs.readFileSync(path.join(root, 'rimes.js'), 'utf8') + '\n;({fitxes,portada});', {}, {timeout: 1000});
@@ -39,6 +39,7 @@ function layout({title, description, href, body, json}) {
 <meta property="og:image:alt" content="Boomrap.cat · Rap dels Països Catalans">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/x-icon" href="/favicon.ico?v=segell1">
+<script src="/analytics.js?v=domini1" defer></script>
 <link rel="stylesheet" href="/connexions/style.css?v=artfotos1">
 <style>.directory-nav{display:flex;flex-wrap:wrap;gap:.45rem 1rem;margin:1.2rem 0}.directory{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.8rem;margin:0 0 2rem;padding:0;list-style:none}.directory li,.fitxa-seo{border:2px solid currentColor;padding:.8rem 1rem;overflow-wrap:anywhere}.directory h2,.fitxa-seo h2{font-size:1.45rem;margin:0}.directory p,.fitxa-seo p{margin:.25rem 0 .45rem}.directory a,.fitxa-seo a,.directory-nav a{text-underline-offset:.18em}.fitxa-seo{max-width:48rem;margin:.75rem 0;background:#fffdf7}.fitxa-seo ul{margin:.5rem 0 0;padding-left:1.25rem}.fitxa-seo .main-play{display:inline-block;font-weight:750;color:#8f1320;margin:.4rem 0}.profile-intro h1{overflow-wrap:anywhere}</style>
 ${data}

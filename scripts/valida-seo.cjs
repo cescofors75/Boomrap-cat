@@ -10,6 +10,7 @@ const read = file => fs.readFileSync(path.join(root,file),'utf8');
 const sitemap = [...read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>new URL(m[1]));
 assert(sitemap.length > 3);
 const origin = sitemap[0].origin;
+assert.equal(origin,'https://boomrap.cat');
 const routes = new Set(sitemap.map(url=>url.pathname));
 assert.equal(routes.size,sitemap.length);
 for (const route of ['/','/artistes','/mapa','/agenda','/rap-en-catala','/connexions']) assert(routes.has(route), route);
