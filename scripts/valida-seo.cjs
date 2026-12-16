@@ -49,7 +49,7 @@ function element(tag) {
     append(...nodes){this.children.push(...nodes)}, add(node){this.children.push(node)},
     replaceChildren(...nodes){this.children=nodes},
     setAttribute(k,v){this.attributes[k]=v}, hasAttribute(k){return Object.hasOwn(this.attributes,k)},
-    addEventListener(){}, focus(){}, scrollIntoView(){}, insertAdjacentHTML(_where, markup){this.innerHTML+=markup}};
+    handlers:{}, addEventListener(n,f){(this.handlers[n]??=[]).push(f)}, focus(){}, scrollIntoView(){}, insertAdjacentHTML(_where, markup){this.innerHTML+=markup}};
 }
 function get(id) { if(!elements.has(id))elements.set(id,element(id));return elements.get(id); }
 get('player').hidden=true;
@@ -69,6 +69,18 @@ assert.equal(get('talls').children.length,4,'The dial replaces, not duplicates, 
 assert.match(get('station-pick').children[0].label,/Lleida/);
 for (const fn of documentListeners.click) fn({target:{closest:s=>s==='button'?get('dial-play'):null}});
 assert(!get('player').hidden);
+const prompt=get('frame').children[0];
+assert.equal(prompt.attributes.class,'provider-gate');
+assert(!prompt.src,'No external player before opt-in');
+const [allow, decline]=prompt.children[1].children;
+assert.equal(allow.textContent,'Carrega YouTube');
+assert.equal(decline.textContent,'Ara no');
+for (const fn of decline.handlers.click) fn();
+assert(get('player').hidden);
+assert.equal(get('frame').children.length,0);
+for (const fn of documentListeners.click) fn({target:{closest:s=>s==='button'?get('dial-play'):null}});
+const gate=get('frame').children[0];
+for (const fn of gate.children[1].children[0].handlers.click) fn();
 assert.match(get('frame').children[0].src,/6bn6GD-duug/);
 for (const fn of documentListeners.click) fn({target:{closest:s=>s==='button'?get('dial-play'):null}});
 assert(get('player').hidden);

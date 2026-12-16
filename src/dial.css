@@ -77,3 +77,5 @@ html{scroll-padding-top:82px;scroll-padding-bottom:var(--video-space,0px)}
 .station-ident details p{margin-top:.4rem;line-height:1.45}
 .station-ident summary{cursor:pointer}
 @media(max-width:580px){.station-ident{grid-template-columns:minmax(0,1fr)}}
+
+.provider-gate{padding:.75rem;color:#fff}.provider-gate p{margin:0 0 .65rem}.provider-choices{display:flex;flex-wrap:wrap;gap:.45rem}.provider-choices button{min-height:44px;padding:.4rem .8rem;border:1px solid currentColor;border-radius:.2rem;background:#fff;color:#161616;font:inherit;cursor:pointer}

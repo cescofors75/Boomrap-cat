@@ -48,18 +48,19 @@
   }
   const player=get('player'), frame=get('frame'), dial=get('dial-play'), pick=get('station-pick');
   let selected=order[0];
-  let trigger=dial;
+  let trigger=dial, awaitingProvider=false;
+  const allowedProviders=new Set();
   for (const key of order) {
     const song=songs.get(key);
     pick.add(new Option(song.credits+' — '+song.name,key));
   }
   function sync() {
-    const on=!player.hidden, song=songs.get(selected);
-    get('dial-state').textContent=on?'ARA AL DIAL':'A PUNT';
+    const on=!player.hidden && !awaitingProvider, song=songs.get(selected);
+    get('dial-state').textContent=awaitingProvider?'TRIA COM ESCOLTAR':on?'ARA AL DIAL':'A PUNT';
     get('dial-track').textContent=song.name;
     get('dial-artist').textContent=song.credits;
     dial.firstElementChild.textContent=on?'■':'▶';
-    dial.setAttribute('aria-label',(on?'Atura ':'Reprodueix ')+song.name);
+    dial.setAttribute('aria-label',awaitingProvider?'Tanca el reproductor':(on?'Atura ':'Reprodueix ')+song.name);
     pick.value=selected;
     for (const button of document.querySelectorAll('button[data-track]')) {
       const active=on && artistKey[button.dataset.track]===selected;
@@ -77,23 +78,53 @@
     }
   }
   function stop() {
+    awaitingProvider=false; allowedProviders.clear();
     frame.replaceChildren(); player.hidden=true; document.body.classList.remove('playing'); sync();
   }
-  function play(key,source) {
-    selected=key; trigger=source;
-    const song=songs.get(key), iframe=document.createElement('iframe');
+  function loadProvider(song) {
+    const iframe=document.createElement('iframe');
     iframe.title='Reproductor de '+song.credits+' · '+song.name;
     iframe.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
     iframe.allowFullscreen=true; iframe.referrerPolicy='strict-origin-when-cross-origin';
     iframe.src=song.embed;
     if(song.provider==='Spotify') iframe.style.height='152px';
+    awaitingProvider=false;
     player.dataset.provider=song.provider;
     frame.replaceChildren(iframe);
+    get('player-hint').hidden=song.provider==='YouTube';
+    sync();
+  }
+  function askProvider(song,key) {
+    awaitingProvider=true;
+    delete player.dataset.provider;
+    get('player-hint').hidden=true;
+    const gate=el('div','',{class:'provider-gate',role:'group','aria-label':'Reproductor extern'});
+    const buttons=el('div','',{class:'provider-choices'});
+    const allow=el('button','Carrega '+song.provider,{type:'button'});
+    const cancel=el('button','Ara no',{type:'button'});
+    allow.addEventListener('click',()=>{
+      if (selected!==key || !awaitingProvider || player.hidden) return;
+      allowedProviders.add(song.provider);
+      loadProvider(song);
+      get('stop').focus({preventScroll:true});
+    });
+    cancel.addEventListener('click',()=>{
+      stop(); (trigger.isConnected?trigger:dial).focus({preventScroll:true});
+    });
+    buttons.append(allow,cancel);
+    gate.append(el('p',song.provider+' és un servei extern i pot utilitzar cookies o altres tecnologies. Pots carregar-lo aquí o obrir el tema fora de Boomrap.cat.'),buttons);
+    frame.replaceChildren(gate);
+    allow.focus({preventScroll:true});
+    sync();
+  }
+  function play(key,source) {
+    selected=key; trigger=source;
+    const song=songs.get(key);
     get('track-title').textContent=song.name+' · '+song.credits;
     get('watch').href=song.listen;
     get('watch').textContent='Obre a '+song.provider;
-    get('player-hint').hidden=song.provider==='YouTube';
-    player.hidden=false; document.body.classList.add('playing'); sync();
+    player.hidden=false; document.body.classList.add('playing');
+    if (allowedProviders.has(song.provider)) loadProvider(song); else askProvider(song,key);
     player.scrollIntoView({block:'center',behavior:'instant'});
   }
   document.addEventListener('click',e=>{
