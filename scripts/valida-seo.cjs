@@ -38,6 +38,11 @@ assert.match(read('cinta/01/index.html'), /<meta name="robots"[^>]+noindex/i);
 
 const html=read('index.html');
 assert.match(html, /<nav class="station-nav"[^>]*>[^\n]*<a href="\/actualitat">Actualitat<\/a>/);
+const featured=html.match(/<\/header>\s*<main id="contingut"[^>]*>\s*(<section class="actualitat-destacada"[\s\S]*?<\/section>)/)?.[1];
+assert(featured,'Actualitat is the first section below the existing header and player');
+assert.match(featured, /Actualitat[\s\S]*Sr\. À · «MECAGONDÉU»/);
+assert.match(featured, /href="\/actualitat#sr-a-mecagondeu"/);
+assert.doesNotMatch(featured, /<(?:iframe|img|video|audio|script)\b/i);
 const news=read('actualitat/index.html');
 assert.match(news, /<article class="card news-card" id="sr-a-mecagondeu">/);
 assert.match(news, /href="https:\/\/youtu\.be\/IEjC8f5mtFE"/);
