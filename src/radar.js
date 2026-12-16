@@ -38,6 +38,7 @@
       "https://cinikoeloctavoarte.blogspot.com/p/biografia.html"
     ]
   },
+  "el-raval": {"name": "El Raval", "region": "Ciutat Vella · Barcelona", "lon": 2.1698, "lat": 41.3787, "offset": [39, 60], "context": "ES-PERA va actuar amb La Kurda i Nyest a la Rambla del Raval al Festival Raval(s) del 2022. El punt representa el vincle amb l’escena del barri.", "source": ["Festival Raval(s) 2022 · Tot Raval", "https://totraval.org/ca/projectes/festival-de-cultura-ravals-fet-la-gent-del-barri/edicions-anteriors/edicio-2022"]},
   "barcelona": {
     "name": "Barcelona",
     "offset": [-38,33],
