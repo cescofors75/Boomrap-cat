@@ -4,7 +4,7 @@ const dirs={
  teams:{title:'Amb qui puc parlar?',kicker:'AGÈNCIES I SEGELLS',items:[
  {id:'guspira-management',name:'Guspira Management', role:'Management i booking', place:'Barcelona', tags:['Representació','Bolos'], bio:'Guspira Management és una oficina de management i booking amb seu a Barcelona que opera sota Rhythm and Flow S.L., empresa fundada fa més de 20 anys i especialitzada en desenvolupament artístic, gires internacionals i exportació musical.', roster:'Actualment treballa amb artistes com El Pony Pisador, Compota de Manana, Hip Horns Brass Collective, Senyor Oca, Rudymentari, Meli Perea i Emé.', note:'Si t’interessa explorar representació o directe, prepara un tema, un vídeo en viu i una idea clara del que busques. No hem confirmat que ara acceptin propostes noves.', label:'Web de Guspira',url:'https://guspira.net/'},
  {name:'Halley Records', role:'Segell discogràfic', place:'Barcelona', tags:['Edició'], bio:'Segell discogràfic amb catàleg en català i un equip sorgit del management i la comunicació musical.', note:'Si tens un disc o un senzill a punt, pensa quin suport busques per fer-lo sortir. No hem confirmat que ara acceptin maquetes.', label:'Web de Halley Records',url:'https://halleyrecords.com/'},
- {id:'remedy-music-vlc',name:'Remedy Music VLC',role:'Segell discogràfic',place:'València',tags:['Edició'],bio:'Segell de València amb un catàleg de hip-hop i turntablisme. Entre les seves edicions hi ha «Lliure Albir», de Jaime Reas, publicat en digital i en una tirada de 25 cassets.',note:'Si tens un disc a punt, pots preguntar pel seu enfocament editorial. No hem confirmat que ara acceptin maquetes.',label:'Bandcamp de Remedy Music VLC',url:'https://remedymusicvlc.bandcamp.com/',sources:[['«Lliure Albir» · Jaime Reas','https://remedymusicvlc.bandcamp.com/album/jaime-reas-lliure-albir']]}]},
+ {id:'remedy-music-vlc',name:'Remedy Music VLC',logo:'remedy-music-vlc.jpg',role:'Segell discogràfic',place:'València',tags:['Edició'],bio:'Segell de València amb un catàleg de hip-hop i turntablisme. Entre les seves edicions hi ha «Lliure Albir», de Jaime Reas, publicat en digital i en una tirada de 25 cassets.',note:'Si tens un disc a punt, pots preguntar pel seu enfocament editorial. No hem confirmat que ara acceptin maquetes.',label:'Bandcamp de Remedy Music VLC',url:'https://remedymusicvlc.bandcamp.com/',sources:[['«Lliure Albir» · Jaime Reas','https://remedymusicvlc.bandcamp.com/album/jaime-reas-lliure-albir']]}]},
  pros:{title:'Amb qui puc fer sonar el pròxim tema?',kicker:'DE LA CABINA A L’ESTUDI',items:[
  {id:'dj-tillo',name:'DJ Tillo',role:'DJ · Turntablism',place:'Girona',tags:['Scratch i directe'],bio:'Fundador de Skratch Comando. Una trajectòria lligada al vinil, el scratch i el hip-hop.',note:'Exemples per plantejar-li: scratches per a un tall, una sessió o un directe amb DJ.',label:'Perfil a Music & Friends',url:friends},
  {id:'none',name:'Noné',role:'DJ · Producció',place:'Lloret de Mar',tags:['Scratch i directe','Producció'],bio:'Del scratch a Skratch Comando a l’electrònica experimental. Fa anys que en Noné s’allunya del 4×4 i busca ritmes que muten: glitch, patrons aleatoris i seqüències en evolució.',note:'Exemples per plantejar-li: scratch, producció o tractament sonor per a un tema.',label:'Treball a Bandcamp',url:'https://andropunkrecords.bandcamp.com/album/ivtgltch-closed-cicles'},
@@ -128,7 +128,13 @@ function render(){
 
    details.append(node('summary','Què hi podria proposar?'),node('p',i.note));
    if(mode==='pros'||mode==='visual')details.append(node('p','Serveis i disponibilitat per confirmar.','flag'));
-   card.append(node('p',i.role,'eyebrow'),node('h3',i.name),node('p',i.place,'meta'),node('p',i.bio));
+   const role=node('p',i.role,'eyebrow'),name=node('h3',i.name),place=node('p',i.place,'meta');
+   if(i.logo){
+     const head=node('div','','card-logo-head'),img=node('img','','card-logo'),heading=node('div','');
+     img.src='/connexions/art/'+i.logo;img.alt='';img.width=84;img.height=84;img.decoding='async';
+     heading.append(role,name,place);head.append(img,heading);card.append(head);
+   } else card.append(role,name,place);
+   card.append(node('p',i.bio));
    if(i.mural){
      const work=node('div','','mural-work'),action=node('a',i.id==='saturno'?'Veure les fotos del mural':'Veure el mural «'+i.work.title+'»','work-link');
      action.href=i.work.url;

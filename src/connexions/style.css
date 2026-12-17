@@ -12,3 +12,5 @@
 .mural-photo{margin:-1rem -1rem .75rem;background:#eee6d4;border-bottom:1px solid var(--ink)}
 .mural-photo img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:contain;background:#191818}
 .mural-photo .work-caption{min-height:0}
+
+.card-logo-head{display:flex;align-items:center;gap:.8rem}.card-logo{display:block;flex:0 0 84px;width:84px;height:84px;object-fit:contain;padding:7px;border-radius:50%;border:1px solid var(--ink);background:#fff}
