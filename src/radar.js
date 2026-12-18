@@ -186,6 +186,8 @@
   ,{"id": "can-tonal", "title": "Festa de Hip Hop antirepre", "date": "2026-12-19", "time": "19:00", "venue": "Can Tonal de Vallbona", "city": "sant-antoni-de-vilamajor", "note": "El cartell anuncia el concert de comiat de Statu Quoniam, un directe d’Ainhara Marginalkrew i El Sr. A, Corroloko i una actuació de Vega Loudness. També hi haurà micro obert i grafit en directe.", "sources": [["Programa i cartell · Convoca-la", "https://bcn.convoca.la/event/festa-de-hip-hop-antirepre"]]}
   ,{"id": "fetitxe-reus", "title": "Fetitxe 13 · 15 anys · No tireu bombes a les flors", "date": "2026-12-19", "time": "21:30", "venue": "Lo Submarino", "city": "reus", "note": "Portes a les 21 h. Concert a les 21.30 h amb banda, DJ i convidats. Festa a les 23.30 h. Carrer de Granollers, 11. Anticipada 13 € · taquilla 16 €.", "poster": "assets/fetitxe-13-reus.jpg", "sources": [["Cartell complet", "assets/fetitxe-13-reus.jpg"], ["Disc còmic", "https://fetitxe13.com/"]]}
   ,{"id": "chypers-reus", "title": "Chypers: Rap One Shot &amp; Showcase", "date": "2027-02-12", "venue": "Absenta Club", "city": "reus", "note": "Mostra de rap i gravació d’un cypher en directe amb Ainhara (Marginal Krew), PKAS, Diana Chamaqueen, Ninetta i Ari Guada. Carrer d’Aleus, 2.", "sources": [["Programa i cartell · ReusRap", "https://reusrap.com/eventos1/chypers/"]]}
+  ,{"id": "jaime-reas-valencia", "title": "Jaime Reas", "date": "2027-01-16", "venue": "Big Johnson’s Burger Joint", "city": "valencia", "note": "Data comunicada per l’artista. Entrada gratuïta. Carrer de Gorgos, 20. Hora pendent de confirmar.", "sources": [["Informació del local", "https://bigjohnsonsburgerjoint.com/"], ["Fitxa de Jaime Reas", "https://boomrap.cat/artistes/jaime-reas"]]}
+  ,{"id": "jaime-reas-xoco-rock", "title": "Jaime Reas · Xoco Rock (no oficial)", "date": "2027-03-27", "venue": "Recinte per confirmar", "city": "bocairent", "note": "Data provisional comunicada per l’artista, encara no anunciada oficialment pel festival. Hora pendent. L’artista indica que l’entrada serà gratuïta.", "sources": [["Fitxa de Jaime Reas", "https://boomrap.cat/artistes/jaime-reas"]]}
   ];
   // The static directory uses the same documented places and events as the interactive map.
   if (typeof module !== 'undefined' && module.exports) {
@@ -199,7 +201,7 @@
     (city.people ??= []).push([id, artist.name]);
   }
   const today = new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Madrid',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
-  const upcoming = events.filter(event=>event.date >= today);
+  const upcoming = events.filter(event=>event.date >= today).sort((a,b)=>a.date.localeCompare(b.date));
   const months = ['GEN','FEB','MAR','ABR','MAI','JUN','JUL','AGO','SET','OCT','NOV','DES'];
   const monthFormat = new Intl.DateTimeFormat('ca-ES',{month:'long',year:'numeric',timeZone:'UTC'});
   const dayFormat = new Intl.DateTimeFormat('ca-ES',{dateStyle:'long',timeZone:'UTC'});
