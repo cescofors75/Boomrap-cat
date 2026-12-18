@@ -1,6 +1,7 @@
 'use strict';
 
 const portraits = {
+  "bibi085": {"code": "032", "file": "bibi085", "focus": "50% 32%", "caption": "Retrat de bibi085", "directory": true},
   "teks-meks": {"code": "031", "file": "teks-meks-charlzz", "focus": "50% 40%", "caption": "Fotografia facilitada per Teks Meks", "directory": true},
   "lins-efx": {"code": "030", "file": "lins-efx", "focus": "50% 58%", "caption": "Lins EFX en directe"},
   "acros": {"code": "029", "src": "https://i.ytimg.com/vi/ZHxJ19jQhFA/hqdefault.jpg", "focus": "50% 50%", "caption": "Miniatura del videoclip «Rosa de foc»", "credit": "Canal ACROS VSC", "url": "https://www.youtube.com/watch?v=ZHxJ19jQhFA", "preview": true},
