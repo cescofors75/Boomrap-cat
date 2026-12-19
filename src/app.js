@@ -63,12 +63,13 @@ function profile(id, focus=true) {
   get('obra-fitxa').textContent=f.work;
   get('bio-fitxa').textContent=f.why;
   const place=get('lloc-fitxa');
-  place.replaceChildren(el('a','Al mapa · '+f.place,{href:'#mapa-'+f.map}),external('Font del vincle territorial',f.locationSource));
+  const placeLink=el('a','Al mapa · '+f.place,{href:'#mapa-'+f.map});
+  place.replaceChildren(placeLink,...(f.locationSource ? [external('Font del vincle territorial',f.locationSource)] : []));
   const relatives=id==='hereus'?[]:(f.credits||[]);
   get('relacions').replaceChildren(...relatives.map(k=>el('a',fitxes[k].name,{href:'#'+k,'data-person':k})));
   const listen=el('button','Escolta «'+(f.song)+'»',{type:'button',class:'button cream','data-track':id});
   const otherSongs=[...portada.filter(t=>t.artists.includes(id)),...(f.extraTracks || [])].map(tema=>el('button','Escolta «'+tema.song+'»',{type:'button',class:'button cream','data-track':tema.key}));
-  get('links-fitxa').replaceChildren(listen,...otherSongs,external('Font del criteri musical',f.styleSource),
+  get('links-fitxa').replaceChildren(listen,...otherSongs,...(f.styleSource ? [external('Font del criteri musical',f.styleSource)] : []),
     ...(f.links||[]).map(([label,href])=>external(label,href)));
   for (const link of document.querySelectorAll('.artist-link')) {
     if (link.dataset.person===id) link.setAttribute('aria-current','true');
