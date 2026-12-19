@@ -73,7 +73,7 @@ const context=vm.createContext({
 for (const file of ['rimes','retrats','app','dial']) vm.runInContext(read(file+'.js'),context,{filename:file});
 assert.equal(get('hero-cards').children.length,[...routes].filter(route=>route.startsWith('/artistes/')).length);
 assert.equal(get('nom-fitxa').textContent,'ES-PERA');
-assert(get('profile-photo').hidden);
+assert(!get('profile-photo').hidden);
 assert(get('hero-cards').children.some(card=>card.children[0].children[0].children.some(img=>img.attributes.src?.includes('aina-koda'))));
 assert.equal(get('talls').children.length,4,'The dial replaces, not duplicates, static track links');
 assert.match(get('station-pick').children[0].label,/Lleida/);
@@ -110,4 +110,10 @@ assert(!get('profile-photo').hidden);
 assert.match(read('artistes/amitapis/index.html'), /src="\/assets\/retrats\/amitapis\.webp"/);
 assert.deepEqual(get('lloc-fitxa').children.map(link=>link.attributes.href),['#mapa-sant-andreu']);
 assert.match(read('artistes/amitapis/index.html'),/https:\/\/open\.spotify\.com\/track\/7GijGAwF73vjk3tFUftHpL/);
+for (const route of [...routes].filter(route=>route.startsWith('/artistes/'))) {
+  const page = read(route.slice(1)+'/index.html');
+  const img = page.match(/<figure[^>]*><img src="(\/assets\/retrats\/[\w.-]+)"/);
+  assert(img,'Portrait missing on '+route);
+  assert(fs.existsSync(path.join(root,img[1].slice(1))),'Portrait asset missing on '+route);
+}
 console.log(sitemap.length+' URLs, metadata and local map/catalog/dial interactions verified.');

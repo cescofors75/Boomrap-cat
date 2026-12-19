@@ -99,9 +99,15 @@ for (const [id,f] of artists) {
     {'@type':'ListItem',position:3,name:f.name,item:canonical}
   ]};
   const photo=portraits[id];
-  const figure=photo?.directory && /^[a-z0-9-]+$/.test(photo.file)
-    ? '<figure style="margin:.75rem 0"><img src="/assets/retrats/'+photo.file+'.webp" alt="'+esc(f.name)+'" style="display:block;width:100%;height:auto" decoding="async"><figcaption>'+esc(photo.caption)+'</figcaption></figure>'
-    : '';
+  const imagePath = photo?.file && /^[a-z0-9-]+$/.test(photo.file)
+    ? '/assets/retrats/'+photo.file+'.webp'
+    : (/^assets\/retrats\/[a-z0-9-]+\.(?:jpg|jpeg|webp|png)$/.test(photo?.src || '') ? '/'+photo.src : '');
+  if (!imagePath || !fs.existsSync(path.join(root,imagePath.slice(1)))) throw new Error('Falta el retrat local de '+id);
+  const photoLink = photo.url?.startsWith('assets/') ? '/'+photo.url : photo.url;
+  const credit = photo.credit ? (photoLink ? external(photo.credit,photoLink) : esc(photo.credit)) : '';
+  const license = photo.license ? external(photo.licenseLabel || 'CC BY-SA 4.0',photo.license) : '';
+  const caption = [esc(photo.caption),credit,license].filter(Boolean).join(' · ');
+  const figure = '<figure style="margin:.75rem 0;max-width:38rem"><img src="'+imagePath+'" alt="'+esc(photo.caption || f.name)+'" style="display:block;width:100%;height:auto" decoding="async"><figcaption>'+caption+'</figcaption></figure>';
   const play=external('Escolta «'+f.song+'»',f.listenUrl);
   const body=`<nav class="directory-nav" aria-label="Ruta de navegació"><a href="/">Portada</a><a href="/artistes">Artistes</a><span aria-current="page">${name}</span></nav>
 <section class="intro profile-intro"><p class="eyebrow">FITXA D’ARTISTA · ${esc(displayRole(f))}</p><h1>${name}</h1><p>${place}</p></section>

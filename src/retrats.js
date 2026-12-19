@@ -1,15 +1,18 @@
 'use strict';
 
 const portraits = {
+  "jaime-reas": {"code":"034","file":"jaime-reas","focus":"58% 36%","caption":"Jaime Reas a l’entrevista de Beat València","credit":"Beat València · imatge de l’entrevista","url":"https://beatvalencia.com/les-noves-veus-de-la-musica-valenciana-jaime-reas/"},
+  "manyacaes": {"code":"035","file":"manyacaes","focus":"50% 30%","caption":"manyacaes en directe","credit":"Perfil de manyacaes al Sona9 · Enderrock","url":"https://www.enderrock.cat/sona9/grup2024/227/manyacaes"},
+  "es-pera": {"code":"036","file":"es-pera","focus":"50% 46%","caption":"Miniatura del videoclip «RAVAL · HOOD»","credit":"Videoclip d’Eric Meneses","url":"https://www.youtube.com/watch?v=cNx15SAVUVE"},
   "amitapis": {"code": "033", "file": "amitapis", "focus": "50% 40%", "caption": "Retrat d’AMITAPIS · Perfil de Spotify", "directory": true},
   "bibi085": {"code": "032", "file": "bibi085", "focus": "50% 32%", "caption": "Retrat de bibi085", "directory": true},
   "teks-meks": {"code": "031", "file": "teks-meks-charlzz", "focus": "50% 40%", "caption": "Fotografia facilitada per Teks Meks", "directory": true},
   "lins-efx": {"code": "030", "file": "lins-efx", "focus": "50% 58%", "caption": "Lins EFX en directe"},
-  "acros": {"code": "029", "src": "https://i.ytimg.com/vi/ZHxJ19jQhFA/hqdefault.jpg", "focus": "50% 50%", "caption": "Miniatura del videoclip «Rosa de foc»", "credit": "Canal ACROS VSC", "url": "https://www.youtube.com/watch?v=ZHxJ19jQhFA", "preview": true},
-  "97onzas": {"code": "026", "src": "https://i.ytimg.com/vi/QTGBE22hDnA/hqdefault.jpg", "focus": "50% 50%", "caption": "Miniatura del videoclip «NoSleep»", "credit": "Canal de 97onzas", "url": "https://www.youtube.com/watch?v=QTGBE22hDnA", "preview": true},
-  "vinnie-kairos": {"code": "027", "src": "https://i.ytimg.com/vi/rhgZnpqTmc0/hqdefault.jpg", "focus": "56% 50%", "caption": "Miniatura del videoclip «381 – Sinera»", "credit": "Canal de Vinnie Kairos", "url": "https://www.youtube.com/watch?v=rhgZnpqTmc0", "preview": true},
-  "pode": {"code": "028", "src": "https://i.ytimg.com/vi/VlynOXEIAUg/hqdefault.jpg", "focus": "50% 50%", "caption": "Miniatura del videoclip «Sortides i Arribades»", "credit": "Canal de Pode · videoclip de la versió original", "url": "https://www.youtube.com/watch?v=VlynOXEIAUg", "preview": true},
-  "rata-eap": {"code": "025", "src": "https://i.ytimg.com/vi/MQIqiEqGUrQ/hqdefault.jpg", "focus": "50% 50%", "caption": "Miniatura del videoclip «Rasmunda»", "credit": "Vídeo de Daniel Vallés · canal d’EAP Crew", "url": "https://www.youtube.com/watch?v=MQIqiEqGUrQ", "preview": true},
+  "acros": {"code": "029", "file": "acros", "focus": "50% 50%", "caption": "Miniatura del videoclip «Rosa de foc»", "credit": "Canal ACROS VSC", "url": "https://www.youtube.com/watch?v=ZHxJ19jQhFA", "preview": true},
+  "97onzas": {"code": "026", "file": "97onzas", "focus": "50% 50%", "caption": "Miniatura del videoclip «NoSleep»", "credit": "Canal de 97onzas", "url": "https://www.youtube.com/watch?v=QTGBE22hDnA", "preview": true},
+  "vinnie-kairos": {"code": "027", "file": "vinnie-kairos", "focus": "56% 50%", "caption": "Miniatura del videoclip «381 – Sinera»", "credit": "Canal de Vinnie Kairos", "url": "https://www.youtube.com/watch?v=rhgZnpqTmc0", "preview": true},
+  "pode": {"code": "028", "file": "pode", "focus": "50% 50%", "caption": "Miniatura del videoclip «Sortides i Arribades»", "credit": "Canal de Pode · videoclip de la versió original", "url": "https://www.youtube.com/watch?v=VlynOXEIAUg", "preview": true},
+  "rata-eap": {"code": "025", "file": "rata-eap", "focus": "50% 50%", "caption": "Miniatura del videoclip «Rasmunda»", "credit": "Vídeo de Daniel Vallés · canal d’EAP Crew", "url": "https://www.youtube.com/watch?v=MQIqiEqGUrQ", "preview": true},
   "lliris-de-nerium": {"code": "024", "focus": "49% 50%", "caption": "Fotograma de «Bou beri bou» facilitat pel grup", "credit": "Vídeo de D.Entrelitio · canal de Llíris de Nèrium", "url": "https://www.youtube.com/watch?v=Egec5_YQFag", "file": "lliris-de-nerium", "logo": "lliris-logo"},
   "sociologia-animal": {"code":"023","src":"assets/retrats/sociologia-animal.jpg","focus":"57% 50%","caption":"Miniatura del videoclip «La bandera del poble», amb Pep de la Tona","credit":"Videoclip d’ElHombreViento · Maldito Records","url":"https://www.youtube.com/watch?v=t1lvan5FRGk"},
   "fetitxe-13": {"code": "022", "file": "fetitxe-13", "focus": "50% 30%", "caption": "Detall del cartell dels 15 anys de Fetitxe 13", "credit": "Cartell facilitat per Joel Prieto · veure’l sencer", "url": "assets/retrats/fetitxe-13.webp"},
