@@ -1,6 +1,7 @@
 'use strict';
 
 const portraits = {
+  "amitapis": {"code": "033", "file": "amitapis", "focus": "50% 40%", "caption": "Retrat d’AMITAPIS · Perfil de Spotify", "directory": true},
   "bibi085": {"code": "032", "file": "bibi085", "focus": "50% 32%", "caption": "Retrat de bibi085", "directory": true},
   "teks-meks": {"code": "031", "file": "teks-meks-charlzz", "focus": "50% 40%", "caption": "Fotografia facilitada per Teks Meks", "directory": true},
   "lins-efx": {"code": "030", "file": "lins-efx", "focus": "50% 58%", "caption": "Lins EFX en directe"},
