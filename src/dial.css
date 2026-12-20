@@ -78,4 +78,19 @@ html{scroll-padding-top:82px;scroll-padding-bottom:var(--video-space,0px)}
 .station-ident summary{cursor:pointer}
 @media(max-width:580px){.station-ident{grid-template-columns:minmax(0,1fr)}}
 
-.provider-gate{padding:.75rem;color:#fff}.provider-gate p{margin:0 0 .65rem}.provider-choices{display:flex;flex-wrap:wrap;gap:.45rem}.provider-choices button{min-height:44px;padding:.4rem .8rem;border:1px solid currentColor;border-radius:.2rem;background:#fff;color:#161616;font:inherit;cursor:pointer}
+/* The play button names the external source before any embed loads. */
+.dial-controls .dial-play{width:auto;min-width:52px;min-height:44px;display:grid;align-content:center;justify-items:center;gap:2px;padding:3px 7px;line-height:1;border-radius:4px;box-shadow:none}
+.dial-play small{font:800 .64rem/1.05 system-ui,sans-serif}
+.dial-external-note{grid-column:1/-1;justify-self:end;margin:0 0 3px;color:#ded6c9;font:.68rem/1.15 system-ui,sans-serif;text-align:right}
+.signal-inner:has(.dial-external-note){row-gap:2px}
+.external-player-note{font:500 .78rem/1.35 system-ui,sans-serif;margin:.3rem 0 .7rem;opacity:.88}
+#talls .tall-provider{margin-top:5px;color:#fff4d8;font-weight:800}
+.station-picker:has(.station-select){gap:7px;margin:1rem 0 .25rem}
+.station-select{display:flex;align-items:center;min-width:0;gap:7px;flex:1;flex-wrap:wrap}
+.station-select select{flex:1}
+.station-play{white-space:nowrap}
+#player #player-hint{padding:0 10px}
+@media(max-width:620px){
+  .dial-controls .dial-play{min-width:51px;height:44px}
+  .station-select{flex-basis:100%}
+}

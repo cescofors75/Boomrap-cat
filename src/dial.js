@@ -5,12 +5,12 @@
   // Keep the four editorial picks first and play shared recordings only once.
   const primary = Array.from(document.querySelectorAll('.cue [data-track]'), b => b.dataset.track);
   const ids = [...new Set([...primary, ...catalog])];
-  get('talls').replaceChildren();
-  portada.forEach((t,i)=>{
+  const renderPortada=()=>portada.forEach((t,i)=>{
     const b=el('button','',{type:'button','data-track':t.key,class:'tall'});
     const art=el('span','',{class:'tall-art','aria-hidden':'true'});
     art.append(el('img','',{src:t.photo,alt:''}),el('b','0'+(i+1)));
-    b.append(art,el('strong',t.song),el('small',t.name));
+    const song=songs.get(artistKey[t.key]);
+    b.append(art,el('strong',t.song),el('small',t.name),el('small',song.provider,{class:'tall-provider'}));
     get('talls').append(b);
   });
   for (const [id,artist] of [...portada.map(t=>[t.key,t]), ...ids.map(id=>[id,fitxes[id]])]) {
@@ -46,105 +46,94 @@
       order.push(key);
     }
   }
-  const player=get('player'), frame=get('frame'), dial=get('dial-play'), pick=get('station-pick');
-  let selected=order[0];
-  let trigger=dial, awaitingProvider=false;
-  const allowedProviders=new Set();
+  get('talls').replaceChildren();
+  renderPortada();
+  const player=get('player'), frame=get('frame'), dial=get('dial-play'), pick=get('station-pick'), stationPlay=get('station-play');
+  let selected=order[0], trigger=dial;
   for (const key of order) {
     const song=songs.get(key);
     pick.add(new Option(song.credits+' — '+song.name,key));
   }
   function sync() {
-    const on=!player.hidden && !awaitingProvider, song=songs.get(selected);
-    get('dial-state').textContent=awaitingProvider?'TRIA COM ESCOLTAR':on?'ARA AL DIAL':'A PUNT';
+    const on=!player.hidden, song=songs.get(selected);
+    get('dial-state').textContent=on?'REPRODUCTOR OBERT':'A PUNT';
     get('dial-track').textContent=song.name;
     get('dial-artist').textContent=song.credits;
     dial.firstElementChild.textContent=on?'■':'▶';
-    dial.setAttribute('aria-label',awaitingProvider?'Tanca el reproductor':(on?'Atura ':'Reprodueix ')+song.name);
+    dial.lastElementChild.textContent=on?'Atura':song.provider;
+    const label=on?'Atura '+song.name:'Reprodueix '+song.name+' amb '+song.provider;
+    dial.setAttribute('aria-label',label);
+    stationPlay.textContent=on?'■ Atura':'▶ '+song.provider;
+    stationPlay.setAttribute('aria-label',label);
     pick.value=selected;
     for (const button of document.querySelectorAll('button[data-track]')) {
-      const active=on && artistKey[button.dataset.track]===selected;
+      const key=artistKey[button.dataset.track], own=songs.get(key);
+      if (!own) continue;
+      const active=on && key===selected;
       button.setAttribute('aria-pressed',String(active));
+      button.setAttribute('aria-label',active?'Atura '+own.name:'Escolta '+own.name+' amb '+own.provider);
       if (button.classList.contains('tall')) {
-        const t=songs.get(artistKey[button.dataset.track]);
-        button.setAttribute('aria-label',(active?'Atura ':'Escolta ')+t.name+' · '+t.credits);
-      }
-      if (button.classList.contains('card-play')) {
+        button.setAttribute('aria-describedby','talls-external-note');
+      } else if (button.classList.contains('card-play')) {
+        button.setAttribute('aria-describedby','catalog-external-note');
         button.firstElementChild.textContent=active?'■':'▶';
-        button.lastElementChild.textContent=active?'Atura':'Escolta';
-        const own=songs.get(artistKey[button.dataset.track]);
-        button.setAttribute('aria-label',(active?'Atura ':'Escolta ')+own.name+' · '+fitxes[button.dataset.track].name);
+        button.lastElementChild.textContent=active?'Atura':own.provider;
+      } else {
+        const profile=button.classList.contains('cream');
+        button.setAttribute('aria-describedby',profile?'catalog-external-note':'station-external-note');
+        button.textContent=active?'■ Atura':profile?'▶ «'+own.name+'» · '+own.provider:'▶ '+own.provider;
       }
     }
   }
   function stop() {
-    awaitingProvider=false; allowedProviders.clear();
-    frame.replaceChildren(); player.hidden=true; document.body.classList.remove('playing'); sync();
-  }
-  function loadProvider(song) {
-    const iframe=document.createElement('iframe');
-    iframe.title='Reproductor de '+song.credits+' · '+song.name;
-    iframe.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
-    iframe.allowFullscreen=true; iframe.referrerPolicy='strict-origin-when-cross-origin';
-    iframe.src=song.embed;
-    if(song.provider==='Spotify') iframe.style.height='152px';
-    awaitingProvider=false;
-    player.dataset.provider=song.provider;
-    frame.replaceChildren(iframe);
-    get('player-hint').hidden=song.provider==='YouTube';
-    sync();
-  }
-  function askProvider(song,key) {
-    awaitingProvider=true;
+    frame.replaceChildren(); player.hidden=true; document.body.classList.remove('playing');
     delete player.dataset.provider;
-    get('player-hint').hidden=true;
-    const gate=el('div','',{class:'provider-gate',role:'group','aria-label':'Reproductor extern'});
-    const buttons=el('div','',{class:'provider-choices'});
-    const allow=el('button','Carrega '+song.provider,{type:'button'});
-    const cancel=el('button','Ara no',{type:'button'});
-    allow.addEventListener('click',()=>{
-      if (selected!==key || !awaitingProvider || player.hidden) return;
-      allowedProviders.add(song.provider);
-      loadProvider(song);
-      get('stop').focus({preventScroll:true});
-    });
-    cancel.addEventListener('click',()=>{
-      stop(); (trigger.isConnected?trigger:dial).focus({preventScroll:true});
-    });
-    buttons.append(allow,cancel);
-    gate.append(el('p',song.provider+' és un servei extern i pot utilitzar cookies o altres tecnologies. Pots carregar-lo aquí o obrir el tema fora de Boomrap.cat.'),buttons);
-    frame.replaceChildren(gate);
-    allow.focus({preventScroll:true});
     sync();
   }
   function play(key,source) {
     selected=key; trigger=source;
     const song=songs.get(key);
+    const iframe=document.createElement('iframe');
+    iframe.title='Reproductor de '+song.credits+' · '+song.name+' a '+song.provider;
+    iframe.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
+    iframe.allowFullscreen=true; iframe.referrerPolicy='strict-origin-when-cross-origin';
+    iframe.src=song.embed;
+    if(song.provider==='Spotify') iframe.style.height='152px';
     get('track-title').textContent=song.name+' · '+song.credits;
     get('watch').href=song.listen;
-    get('watch').textContent='Obre a '+song.provider;
+    get('watch').textContent='Obre a '+song.provider+' ↗';
+    player.dataset.provider=song.provider;
+    frame.replaceChildren(iframe);
+    get('player-hint').hidden=song.provider==='YouTube';
     player.hidden=false; document.body.classList.add('playing');
-    if (allowedProviders.has(song.provider)) loadProvider(song); else askProvider(song,key);
+    sync();
     player.scrollIntoView({block:'center',behavior:'instant'});
+    get('stop').focus({preventScroll:true});
+  }
+  function select(key) {
+    if (key===selected) return;
+    selected=key;
+    stop(); // Browsing the dial is not a request to load an external service.
   }
   document.addEventListener('click',e=>{
     const button=e.target.closest('button');
     if (!button) return;
     if (button.hasAttribute('data-step')) {
       const position=(order.indexOf(selected)+Number(button.dataset.step)+order.length)%order.length;
-      play(order[position],button);
+      select(order[position]);
     } else if (button.hasAttribute('data-track')) {
       const key=artistKey[button.dataset.track];
       if (!key) return;
       if (key===selected && !player.hidden) stop(); else play(key,button);
-    } else if (button===dial) {
-      if (player.hidden) play(selected,dial); else stop();
+    } else if (button===dial || button===stationPlay) {
+      if (player.hidden) play(selected,button); else stop();
     } else if (button.id==='stop') {
       stop(); (trigger.isConnected?trigger:dial).focus({preventScroll:true});
     } else if (button.id==='reset-search') sync();
   });
   get('catalog-search').addEventListener('input',sync);
-  pick.addEventListener('change',()=>play(pick.value,pick));
+  pick.addEventListener('change',()=>select(pick.value));
+  document.addEventListener('boomrap:profile',sync);
   function legacyRoute() {
     if (location.hash==='#arxiu') get('arxiu').open=true;
     if (location.hash==='#mes-agenda') get('agenda').scrollIntoView();

@@ -65,9 +65,10 @@ function get(id) { if(!elements.has(id))elements.set(id,element(id));return elem
 get('player').hidden=true;
 get('talls').children.push('fallback');
 const context=vm.createContext({
-  document:{getElementById:get,createElement:element,querySelectorAll:()=>[],body:element('body'),
+  document:{dispatchEvent(){},getElementById:get,createElement:element,querySelectorAll:()=>[],body:element('body'),
     addEventListener(name,fn){(documentListeners[name]??=[]).push(fn)}},
   window:{addEventListener(){}}, location:{hash:'#es-pera'}, paintVote(){}, URL, URLSearchParams,
+  Event:function(type){this.type=type},
   Option:function(label,value){Object.assign(this,{label,value})}
 });
 for (const file of ['rimes','retrats','app','dial']) vm.runInContext(read(file+'.js'),context,{filename:file});
@@ -77,23 +78,25 @@ assert(!get('profile-photo').hidden);
 assert(get('hero-cards').children.some(card=>card.children[0].children[0].children.some(img=>img.attributes.src?.includes('aina-koda'))));
 assert.equal(get('talls').children.length,4,'The dial replaces, not duplicates, static track links');
 assert.match(get('station-pick').children[0].label,/Lleida/);
-for (const fn of documentListeners.click) fn({target:{closest:s=>s==='button'?get('dial-play'):null}});
-assert(!get('player').hidden);
-const prompt=get('frame').children[0];
-assert.equal(prompt.attributes.class,'provider-gate');
-assert(!prompt.src,'No external player before opt-in');
-const [allow, decline]=prompt.children[1].children;
-assert.equal(allow.textContent,'Carrega YouTube');
-assert.equal(decline.textContent,'Ara no');
-for (const fn of decline.handlers.click) fn();
+const click = button => { for (const fn of documentListeners.click) fn({target:{closest:s=>s==='button'?button:null}}); };
 assert(get('player').hidden);
 assert.equal(get('frame').children.length,0);
-for (const fn of documentListeners.click) fn({target:{closest:s=>s==='button'?get('dial-play'):null}});
-const gate=get('frame').children[0];
-for (const fn of gate.children[1].children[0].handlers.click) fn();
-assert.match(get('frame').children[0].src,/6bn6GD-duug/);
-for (const fn of documentListeners.click) fn({target:{closest:s=>s==='button'?get('dial-play'):null}});
+click(get('dial-play'));
+assert(!get('player').hidden);
+assert.match(get('frame').children[0].src,/youtube-nocookie\.com\/embed\/6bn6GD-duug/);
+assert.match(get('frame').children[0].src,/autoplay=1/);
+const spotify = get('station-pick').children.find(opt=>/PUM PUM/.test(opt.label));
+assert(spotify);
+get('station-pick').value=spotify.value;
+for (const fn of get('station-pick').handlers.change) fn();
+assert(get('player').hidden,'Changing the selection does not load an embed');
+assert.equal(get('frame').children.length,0);
+assert.match(get('station-play').textContent,/Spotify/);
+click(get('station-play'));
+assert.match(get('frame').children[0].src,/open\.spotify\.com\/embed\/track\/7GijGAwF73vjk3tFUftHpL/);
+click(get('station-play'));
 assert(get('player').hidden);
+assert.equal(get('frame').children.length,0);
 context.location.hash='#mapa-el-raval';
 vm.runInContext(read('radar.js'),context,{filename:'radar'});
 assert.match(get('scene-map').innerHTML,/data-city="el-raval" aria-pressed="true"/);

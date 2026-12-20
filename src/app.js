@@ -76,6 +76,7 @@ function profile(id, focus=true) {
     else link.removeAttribute('aria-current');
   }
   panel.hidden=false;
+  document.dispatchEvent(new Event('boomrap:profile'));
   if (focus) get('nom-fitxa').focus({preventScroll:true});
   panel.scrollIntoView({block:'start'});
   return true;
