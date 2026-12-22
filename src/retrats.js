@@ -1,7 +1,7 @@
 'use strict';
 
 const portraits = {
-  "ghetto-studio": {"code": "037", "file": "ghetto-studio", "focus": "50% 50%", "caption": "Cartell editorial d’arxiu; no és una fotografia del grup", "credit": "Boomrap.cat"},
+  "ghetto-studio": {"code": "037", "file": "ghetto-studio-arxiu", "focus": "68% 46%", "caption": "Fotografia d’arxiu de Ghetto Studio, facilitada per Julien Leone", "credit": "Foto: Diane Fontaine"},
   "jaime-reas": {"code":"034","file":"jaime-reas","focus":"58% 36%","caption":"Jaime Reas a l’entrevista de Beat València","credit":"Beat València · imatge de l’entrevista","url":"https://beatvalencia.com/les-noves-veus-de-la-musica-valenciana-jaime-reas/"},
   "manyacaes": {"code":"035","file":"manyacaes","focus":"50% 30%","caption":"manyacaes en directe","credit":"Perfil de manyacaes al Sona9 · Enderrock","url":"https://www.enderrock.cat/sona9/grup2024/227/manyacaes"},
   "es-pera": {"code":"036","file":"es-pera","focus":"50% 46%","caption":"Miniatura del videoclip «RAVAL · HOOD»","credit":"Videoclip d’Eric Meneses","url":"https://www.youtube.com/watch?v=cNx15SAVUVE"},
