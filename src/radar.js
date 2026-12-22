@@ -1,6 +1,7 @@
 (() => {
   'use strict';
   const cities = {
+    "banyuls-de-la-marenda": {"name": "Banyuls de la Marenda", "region": "Rosselló · Catalunya Nord · Arxiu històric", "lon": 3.1283, "lat": 42.4818, "offset": [35, 10], "context": "Vincle històric: Ghetto Studio va néixer arran d’una trobada a la platja de Banyuls el 2011. El grup ja no està en actiu.", "source": ["Ressenya de l’EP · La Grosse Radio", "https://www.lagrosseradio.com/webzine-reggae/p75664-ghetto-studio-ep/"]},
     "sant-cugat": {"name": "Sant Cugat del Vallès", "region": "Vallès Occidental", "lon": 2.0853, "lat": 41.4706, "offset": [-57, -3], "context": "Teks Meks figura al directori musical de La Pua. El punt indica el seu vincle amb l’escena de Sant Cugat, no el lloc de naixement.", "source": ["Directori de La Pua · Ajuntament de Sant Cugat", "https://centresculturals.santcugat.cat/arxius/document/4952/arxiu/wip_directori_la_pua_v6_compressed_compressed.pdf#page=36"]},
     "sant-antoni-de-vilamajor": {name:"Sant Antoni de Vilamajor",region:"Vallès Oriental",lon:2.4012202,lat:41.6735604},
   "el-pont-de-suert": {"name": "El Pont de Suert", "region": "Alta Ribagorça", "lon": 0.7417, "lat": 42.4082, "offset": [0, -8], "context": "El Pont de Suert és el lloc d’origen que Lins EFX ha triat per al mapa."},

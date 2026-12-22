@@ -32,7 +32,7 @@
         provider = 'Apple Music';
         const apple = new URL(url); apple.hostname='embed.music.apple.com';
         embed=apple.href;
-      } else {
+      } else if (['www.youtube.com','youtube.com','m.youtube.com'].includes(url.hostname) && url.searchParams.get('v')) {
         provider='YouTube';
         const youtube = new URL('https://www.youtube-nocookie.com/embed/'+url.searchParams.get('v'));
         youtube.search = new URLSearchParams({autoplay:'1',playsinline:'1',rel:'0',hl:'ca'});
@@ -40,6 +40,8 @@
         if (start) youtube.searchParams.set('start',start);
         if (item.end) youtube.searchParams.set('end',item.end);
         embed=youtube.href;
+      } else {
+        provider = url.hostname==='www.enderrock.cat' && url.pathname.startsWith('/sona9/') ? 'Sona9' : 'Web';
       }
       const credits = item.song==='La caleta'?'Hereus del Beat · Galgo Lento':artist.name;
       songs.set(key,{name,credits,listen:url.href,embed,provider});
@@ -59,11 +61,11 @@
     get('dial-state').textContent=on?'REPRODUCTOR OBERT':'A PUNT';
     get('dial-track').textContent=song.name;
     get('dial-artist').textContent=song.credits;
-    dial.firstElementChild.textContent=on?'■':'▶';
+    dial.firstElementChild.textContent=on?'■':song.embed?'▶':'↗';
     dial.lastElementChild.textContent=on?'Atura':song.provider;
     const label=on?'Atura '+song.name:'Reprodueix '+song.name+' amb '+song.provider;
     dial.setAttribute('aria-label',label);
-    stationPlay.textContent=on?'■ Atura':'▶ '+song.provider;
+    stationPlay.textContent=on?'■ Atura':(song.embed?'▶ ':'↗ ')+song.provider;
     stationPlay.setAttribute('aria-label',label);
     pick.value=selected;
     for (const button of document.querySelectorAll('button[data-track]')) {
@@ -76,12 +78,12 @@
         button.setAttribute('aria-describedby','talls-external-note');
       } else if (button.classList.contains('card-play')) {
         button.setAttribute('aria-describedby','catalog-external-note');
-        button.firstElementChild.textContent=active?'■':'▶';
+        button.firstElementChild.textContent=active?'■':own.embed?'▶':'↗';
         button.lastElementChild.textContent=active?'Atura':own.provider;
       } else {
         const profile=button.classList.contains('cream');
         button.setAttribute('aria-describedby',profile?'catalog-external-note':'station-external-note');
-        button.textContent=active?'■ Atura':profile?'▶ «'+own.name+'» · '+own.provider:'▶ '+own.provider;
+        button.textContent=active?'■ Atura':profile?(own.embed?'▶ ':'↗ ')+'«'+own.name+'» · '+own.provider:(own.embed?'▶ ':'↗ ')+own.provider;
       }
     }
   }
@@ -93,6 +95,11 @@
   function play(key,source) {
     selected=key; trigger=source;
     const song=songs.get(key);
+    if (!song.embed) {
+      stop();
+      window.open(song.listen, '_blank', 'noopener,noreferrer');
+      return;
+    }
     const iframe=document.createElement('iframe');
     iframe.title='Reproductor de '+song.credits+' · '+song.name+' a '+song.provider;
     iframe.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
