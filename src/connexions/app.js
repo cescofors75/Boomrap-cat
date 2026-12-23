@@ -96,6 +96,10 @@ const dirs={
     ]
   }
 ]},
+ media:{title:'On sona i s’explica el rap?',kicker:'MITJANS I PÒDCASTS',items:[
+ {id:'beats-per-minut',name:'Beats per minut',role:'Ràdio · Música urbana i electrònica',place:'iCat / 3Cat',tags:['Ràdio','Pòdcast'],bio:'Espai conduït per Òscar Broc que explora l’electrònica, el hip-hop i els sons urbans amb una mirada a l’escena local i internacional. A «Barres quilòmetre zero» dedica una sessió sencera al rap en català, amb Sr. À, Lins EFX, Teks Meks, Hereus del Beat, Aina Koda i molts altres.',note:'Descobreix el programa i les seleccions de rap. Si tens una novetat, pots fer-la arribar a l’equip per les seves vies oficials.',label:'Escolta Beats per minut a 3Cat',url:'https://www.3cat.cat/3cat/beats-per-minut/',sources:[['Especial «Barres quilòmetre zero»','https://www.3cat.cat/3cat/barres-quilometre-zero/audio/1299587/']]},
+ {id:'bombo-i-caixa',name:'Bombo i Caixa',role:'Ràdio · Pòdcast de rap',place:'Ona de Sants-Montjuïc · Barcelona',tags:['Ràdio','Pòdcast','Entrevistes'],bio:'Programa centrat en el rap en català, amb entrevistes a MCs i DJs, comentaris sobre discos i novetats de l’escena. S’emet els dijous de 20 a 21 h a Ona de Sants-Montjuïc, segons la graella de l’emissora.',note:'Recupera entrevistes i sessions. Si tens música nova o una proposta per al programa, consulta les seves xarxes.',label:'Escolta el pòdcast a iVoox',url:'https://www.ivoox.com/podcast-bombo-i-caixa_sq_f12480565_1.html',sources:[['Fitxa a Ona de Sants-Montjuïc','https://onadesants.cat/shows/bombo-i-caixa/'],['Entrevista a Poor Tràmit i Rodrigo Laviña','https://www.ivoox.com/bombo-i-caixa-programa-5x6-entrevista-audios-mp3_rf_183384548_1.html']]}
+ ]},
  artists:{title:'Descobreix els artistes del fanzín',kicker:'PER A MÀNAGERS I PROGRAMADORS',items:[]}
 };
 const buttons=[...document.querySelectorAll('[data-mode]')],filter=document.querySelector('#filter'),cards=document.querySelector('#cards'),title=document.querySelector('#board-title'),kicker=document.querySelector('#board-kicker'),count=document.querySelector('#count'),discovery=document.querySelector('#discovery');
@@ -126,7 +130,7 @@ function render(){
      figure.append(media,caption);card.append(figure);
    }
 
-   details.append(node('summary','Què hi podria proposar?'),node('p',i.note));
+   details.append(node('summary',mode==='media'?'Com seguir-los?':'Què hi podria proposar?'),node('p',i.note));
    if(mode==='pros'||mode==='visual')details.append(node('p','Serveis i disponibilitat per confirmar.','flag'));
    const role=node('p',i.role,'eyebrow'),name=node('h3',i.name),place=node('p',i.place,'meta');
    if(i.logo){
@@ -161,10 +165,10 @@ buttons.forEach(b=>b.addEventListener('click',()=>selectMode(b.dataset.mode)));
 filter.addEventListener('change',render);
 function openHash(){
  const person=location.hash.slice(1);
- const category=person==='art-visual'?'visual':person==='professionals'?'pros':Object.keys(dirs).find(k=>dirs[k].items.some(i=>i.id===person));
+ const category=person==='art-visual'?'visual':person==='professionals'?'pros':person==='mitjans'?'media':Object.keys(dirs).find(k=>dirs[k].items.some(i=>i.id===person));
  if(category){
    selectMode(category);
-   requestAnimationFrame(()=>document.getElementById(person==='art-visual'?'professionals':person)?.scrollIntoView({block:'start'}));
+   requestAnimationFrame(()=>document.getElementById(person==='art-visual'||person==='mitjans'?'professionals':person)?.scrollIntoView({block:'start'}));
  } else selectMode('teams');
 }
 window.addEventListener('hashchange',openHash);
