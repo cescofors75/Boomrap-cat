@@ -42,7 +42,7 @@
 .scene-map-ui { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,.8fr); gap:clamp(12px,2.4vw,27px); align-items:start; }
 .map-plate { background:#272b26; border:1px solid #6f7261; }
 .map-scroll { width:100%; overflow:auto; max-height:min(67vh,630px); scrollbar-color:#afa88e #292c26; }
-.scene-mapbox { position:relative; isolation:isolate; width:100%; aspect-ratio:10/9; background:#303a36 url('assets/paisos-catalans.svg') center / 100% 100% no-repeat; }
+.scene-mapbox { position:relative; isolation:isolate; width:100%; aspect-ratio:10/9; background:#303a36 url('assets/paisos-catalans-raster.png') center / 100% 100% no-repeat; }
 .scene-mapbox.is-large { width:190%; }
 .pin-lines { width:100%; height:100%; position:absolute; inset:0; pointer-events:none; fill:#1e1c18; stroke:#27251f; stroke-width:2.4; }
 .scene-pin { position:absolute; transform:translate(-50%,-50%); display:grid; place-items:center; width:clamp(20px,2.5vw,26px); height:clamp(20px,2.5vw,26px); padding:0; color:#f6efdb; background:#6b2823; border:1.5px solid #f7eed4; border-radius:50%; font:800 .69rem var(--mono); box-shadow:0 1px 3px #1a1b1990; }
