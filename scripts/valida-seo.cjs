@@ -149,6 +149,19 @@ assert.match(get('scene-map').innerHTML,/data-person="ghetto-studio">Ghetto Stud
 assert.match(get('scene-map').innerHTML,/ja no està en actiu/);
 assert.match(read('artistes/ghetto-studio/index.html'),/Fitxa històrica, no formació en actiu/);
 // New artist, selected tracks and shared event dataset.
+assert.match(read('artistes/ladela/index.html'),/ladela\.webp/);
+assert.match(read('artistes/ladela/index.html'),/KONOR_PIKS/);
+assert.match(read('artistes/ladela/index.html'),/Goita quin goig \(remix\)/);
+assert.match(read('mapa/index.html'),/Sants[\s\S]*?href="\/artistes\/ladela"/);
+assert(get('station-pick').children.some(o=>o.value==='ladela'));
+assert(get('station-pick').children.some(o=>o.value==='ladela-remix'));
+context.location.hash='#mapa-sants';
+vm.runInContext(read('radar.js'),context,{filename:'radar-sants'});
+assert.match(get('scene-map').innerHTML,/data-city="sants" aria-pressed="true"/);
+assert.match(get('scene-map').innerHTML,/data-person="ladela">LADELA/);
+assert(vm.runInContext("profile('ladela', false)",context));
+assert.equal(get('nom-fitxa').textContent,'LADELA');
+assert(!get('profile-photo').hidden);
 assert.match(read('artistes/poggioli/index.html'),/poggioli\.webp/);
 assert.match(read('artistes/poggioli/index.html'),/NO EM PODEN/);
 assert.match(read('artistes/poggioli/index.html'),/DEIXARÉ DE PENSAR EN TU \(amb Rodi Li!\)/);

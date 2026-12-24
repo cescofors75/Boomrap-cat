@@ -1,6 +1,7 @@
 'use strict';
 
 const portraits = {
+  "ladela": {"code": "039", "file": "ladela", "focus": "49% 29%", "caption": "Retrat facilitat per LADELA", "credit": "Foto: KONOR_PIKS", "full": true},
   "poggioli": {"code": "038", "file": "poggioli", "focus": "58% 50%", "caption": "Retrat en blanc i negre facilitat per Poggioli", "full": true},
   "ghetto-studio": {"code": "037", "file": "ghetto-studio-arxiu", "focus": "68% 46%", "caption": "Fotografia d’arxiu de Ghetto Studio, facilitada per Julien Leone", "credit": "Foto: Diane Fontaine"},
   "jaime-reas": {"code":"034","file":"jaime-reas","focus":"58% 36%","caption":"Jaime Reas a l’entrevista de Beat València","credit":"Beat València · imatge de l’entrevista","url":"https://beatvalencia.com/les-noves-veus-de-la-musica-valenciana-jaime-reas/"},
