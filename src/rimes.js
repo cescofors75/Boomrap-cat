@@ -374,3 +374,17 @@ const portada = [
 ].map(([key,song,artists,video])=>({key,song,artists,name:artists.map(id=>fitxes[id].name).join(' · '),
  photo:'assets/'+(video||'retrats/sr-a')+'.webp',
  listenUrl:video?'https://www.youtube.com/watch?v='+video:'https://www.youtube.com/watch?v=eK45lXztSMI'}));
+
+
+// Editorial rotation: these are existing artist-selected recordings.
+// Keep the original portada recordings available in profiles, guide and dial.
+const destacats = [
+  ['amitapis','50% 40%'],
+  ['bibi085','50% 32%'],
+  ['jaime-reas','58% 36%'],
+  ['poggioli','58% 50%']
+].map(([key,focus])=>({
+  key, artists:[key], name:fitxes[key].name, song:fitxes[key].song,
+  listenUrl:fitxes[key].listenUrl, bandcamp:fitxes[key].bandcamp,
+  photo:'assets/retrats/'+key+'.webp', focus
+}));

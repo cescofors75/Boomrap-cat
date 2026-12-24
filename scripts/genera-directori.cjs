@@ -7,7 +7,7 @@ const root = path.join(__dirname, '..', 'src');
 const origin = 'https://boomrap.cat';
 const { cities, events } = require('../src/radar.js');
 const check = process.argv.includes('--check');
-const { fitxes, portada } = vm.runInNewContext(fs.readFileSync(path.join(root, 'rimes.js'), 'utf8') + '\n;({fitxes,portada});', {}, {timeout: 1000});
+const { fitxes, portada, destacats } = vm.runInNewContext(fs.readFileSync(path.join(root, 'rimes.js'), 'utf8') + '\n;({fitxes,portada,destacats});', {}, {timeout: 1000});
 const portraits = vm.runInNewContext(fs.readFileSync(path.join(root, 'retrats.js'), 'utf8') + '\n;portraits;', {}, {timeout: 1000});
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const route = id => {
@@ -173,7 +173,7 @@ const marker = /(<div id="hero-cards" [^>]+>)[\s\S]*?(<\/div>\n <p id="catalog-e
 if (!marker.test(home)) throw new Error('Falta el catàleg HTML inicial');
 const mapFallback = linkList(places.map(([,city,people])=>`<strong>${esc(city.name)}</strong>: ${placeLinks(people).join(' · ')}`));
 const agendaFallback = linkList(byDate.map(event=>`<time datetime="${esc(event.date)}">${esc(showDate(event))}</time> · <a href="/agenda#${esc(event.id)}">${esc(showTitle(event))}</a> · ${esc(cities[event.city].name)}`));
-const trackFallback = linkList(portada.map(t=>external(t.song+' · '+t.name,t.listenUrl)));
+const trackFallback = linkList(destacats.map(t=>external(t.song+' · '+t.name,t.listenUrl)));
 function setFallback(html,id,content) {
   const re=new RegExp('(<!--seo-'+id+':start-->)[\\s\\S]*?(<!--seo-'+id+':end-->)');
   if (!re.test(html)) throw new Error('Falta el bloc HTML inicial: '+id);

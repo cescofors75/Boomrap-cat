@@ -2,18 +2,18 @@
 
 (() => {
   const songs = new Map(), order = [], artistKey = {};
-  // Keep the four editorial picks first and play shared recordings only once.
+  // Keep current editorial picks first, then all earlier recordings, without duplicates.
   const primary = Array.from(document.querySelectorAll('.cue [data-track]'), b => b.dataset.track);
   const ids = [...new Set([...primary, ...catalog])];
-  const renderPortada=()=>portada.forEach((t,i)=>{
+  const renderPortada=()=>destacats.forEach((t,i)=>{
     const b=el('button','',{type:'button','data-track':t.key,class:'tall'});
     const art=el('span','',{class:'tall-art','aria-hidden':'true'});
-    art.append(el('img','',{src:t.photo,alt:''}),el('b','0'+(i+1)));
+    art.append(el('img','',{src:t.photo,alt:'',style:'object-position:'+t.focus+';transform:none'}),el('b','0'+(i+1)));
     const song=songs.get(artistKey[t.key]);
     b.append(art,el('strong',t.song),el('small',t.name),el('small',song.provider,{class:'tall-provider'}));
     get('talls').append(b);
   });
-  for (const [id,artist] of [...portada.map(t=>[t.key,t]), ...ids.map(id=>[id,fitxes[id]])]) {
+  for (const [id,artist] of [...destacats.map(t=>[t.key,t]), ...portada.map(t=>[t.key,t]), ...ids.map(id=>[id,fitxes[id]])]) {
     for (const item of [artist, ...(artist.extraTracks || [])]) {
       const key = item.key || id;
       const name = item.song;
