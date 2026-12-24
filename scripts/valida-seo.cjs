@@ -40,10 +40,20 @@ const html=read('index.html');
 assert.match(html, /<nav class="station-nav"[^>]*>[^\n]*<a href="\/actualitat">Actualitat<\/a>/);
 const featured=html.match(/<\/header>\s*<main id="contingut"[^>]*>\s*(<section class="actualitat-destacada"[\s\S]*?<\/section>)/)?.[1];
 assert(featured,'Actualitat is the first section below the existing header and player');
-assert.match(featured, /Actualitat[\s\S]*Sr\. À · «MECAGONDÉU»/);
-assert.match(featured, /href="\/actualitat#sr-a-mecagondeu"/);
+assert.match(featured, /Actualitat[\s\S]*Noves fitxes al mapa · 9 novetats/);
+assert.match(featured, /href="\/actualitat#noves-fitxes"/);
 assert.doesNotMatch(featured, /<(?:iframe|img|video|audio|script)\b/i);
 const news=read('actualitat/index.html');
+const updates = [...news.matchAll(/<article class="card news-card incorporation" id="fitxa-([a-z0-9-]+)">([\s\S]*?)<\/article>/g)];
+assert.deepEqual(updates.map(x=>x[1]),['faggot-hunters','ladela','poggioli','ghetto-studio','amitapis','bibi085','jaime-reas','es-pera','manyacaes']);
+for (const [,id,card] of updates) {
+  assert(card.includes('href="/artistes/'+id+'"'));
+  assert.match(card,/href="\/#mapa-/);
+  const photo=card.match(/<img src="([^"]+)"/)[1];
+  assert(fs.existsSync(path.join(root,photo)));
+}
+assert.match(updates[0][2],/Arxiu històric/);
+assert.match(updates[3][2],/Arxiu històric/);
 assert.match(news, /<article class="card news-card" id="sr-a-mecagondeu">/);
 assert.match(news, /href="https:\/\/youtu\.be\/IEjC8f5mtFE"/);
 assert.doesNotMatch(news, /<iframe\b|(?:src|srcset)="https?:\/\//i);
