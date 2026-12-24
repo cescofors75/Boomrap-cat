@@ -70,3 +70,19 @@
   .map-scroll { max-height:72vh; }
   .agenda-links { grid-column:2; }
 }
+
+/* Agenda: mapa de bolos amb la línia temporal mensual. */
+.bolo-timeline{border:1px solid var(--line);background:#1a1815;padding:12px 14px;margin-bottom:12px}
+.bolo-timeline input[type=range]{width:100%;margin:12px 0;min-height:44px;accent-color:#e95240;cursor:pointer;touch-action:pan-y}
+.bolo-timeline input[type=range]:disabled,.bolo-timeline button:disabled{opacity:.55;cursor:default}
+.bolo-timeline .cal-head strong,.bolo-range-ends{text-transform:capitalize}
+.bolo-range-ends{display:flex;justify-content:space-between;font:750 .78rem var(--mono);gap:8px;color:var(--muted)}
+.bolo-timeline p{margin:8px 0 0;color:var(--muted);font-size:.87rem}
+.bolo-map-ui .bolo-pin{width:clamp(28px,3vw,34px);height:clamp(28px,3vw,34px);font-size:.85rem}
+.bolo-map-ui .event{grid-template-columns:45px minmax(0,1fr);gap:8px;padding:8px}
+.bolo-map-ui .event h3{font-size:clamp(1.05rem,2vw,1.35rem)}
+.bolo-map-ui .event .agenda-links{grid-column:2}
+.bolo-map-ui .bolo-list-label{margin:.8rem 0 .45rem}
+.bolo-all{margin-top:8px}
+.bolo-timeline .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:720px){.bolo-timeline{padding:10px}.bolo-map-ui .event .agenda-links{grid-column:2}.bolo-timeline .cal-head .radbtn{font-size:.8rem;padding:6px 9px}}

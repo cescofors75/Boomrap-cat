@@ -144,7 +144,7 @@ save('agenda/index.html',layout({
   description:'Consulta les dates, sales, localitats i fonts de concerts i sessions de rap dels Països Catalans. Hi trobaràs cites publicades i passades.',
   href:'/agenda',json:crumbs('Agenda de rap','/agenda'),
   body:`<section class="intro"><p class="eyebrow">CONCERTS I SESSIONS</p><h1>Agenda de rap<span>.</span></h1><p>Cartellera i arxiu de cites de Boomrap.cat. Les hores són locals; consulta l’organització abans d’anar-hi.</p></section>
-  <nav class="directory-nav" aria-label="Explora Boomrap.cat"><a href="/#agenda">Obre el calendari interactiu</a><a href="/mapa">Mapa del rap</a><a href="/artistes">Directori d’artistes</a></nav>
+  <nav class="directory-nav" aria-label="Explora Boomrap.cat"><a href="/#agenda-mapa">Mapa de bolos amb barra temporal</a><a href="/#agenda">Obre el calendari interactiu</a><a href="/mapa">Mapa del rap</a><a href="/artistes">Directori d’artistes</a></nav>
   ${dateRows}`
 }));
 const guidePicks = [

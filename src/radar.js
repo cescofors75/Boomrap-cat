@@ -1,6 +1,7 @@
 (() => {
   'use strict';
   const cities = {
+    "sant-esteve-de-palautordera": {"name": "Sant Esteve de Palautordera", "region": "Vallès Oriental · Baix Montseny", "lon": 2.4343426, "lat": 41.7040768, "offset": [42, 3], "context": "Sant Esteve de Palautordera és el municipi que Poggioli ha confirmat per al mapa. El punt és el centre municipal.", "source": ["Centre municipal · Diputació de Barcelona", "https://do.diba.cat/data/ds/municipis/detall/08207"]},
     "banyuls-de-la-marenda": {"name": "Banyuls de la Marenda", "region": "Rosselló · Catalunya Nord · Arxiu històric", "lon": 3.1283, "lat": 42.4818, "offset": [35, 10], "context": "Vincle històric: Ghetto Studio va néixer arran d’una trobada a la platja de Banyuls el 2011. El grup ja no està en actiu.", "source": ["Ressenya de l’EP · La Grosse Radio", "https://www.lagrosseradio.com/webzine-reggae/p75664-ghetto-studio-ep/"]},
     "sant-cugat": {"name": "Sant Cugat del Vallès", "region": "Vallès Occidental", "lon": 2.0853, "lat": 41.4706, "offset": [-57, -3], "context": "Teks Meks figura al directori musical de La Pua. El punt indica el seu vincle amb l’escena de Sant Cugat, no el lloc de naixement.", "source": ["Directori de La Pua · Ajuntament de Sant Cugat", "https://centresculturals.santcugat.cat/arxius/document/4952/arxiu/wip_directori_la_pua_v6_compressed_compressed.pdf#page=36"]},
     "sant-antoni-de-vilamajor": {name:"Sant Antoni de Vilamajor",region:"Vallès Oriental",lon:2.4012202,lat:41.6735604},
@@ -165,6 +166,7 @@
   }
 };
   const events = [
+    {"id": "poggioli-laut", "title": "Poggioli · COM HO FÈIEM ABANS", "date": "2027-01-28", "time": "21:00", "venue": "LAUT", "city": "barcelona", "note": "Concert de presentació del disc confirmat per l’artista. Carrer de Vila i Vilà, 63. Consulta les entrades i les condicions d’accés.", "sources": [["Entrades i informació · Baila.fm", "https://www.baila.fm/es/evento/poggioli-com-ho-feiem-abans-barcelona-2027"], ["Programació · LAUT", "https://laut.es/concert"], ["Fitxa de Poggioli", "https://boomrap.cat/artistes/poggioli"]]},
     {
       id:'astral-radio',title:'Astral Radio + Thisorder',date:'2026-12-05',time:'01:00',
       venue:'Razzmatazz · Sala 4',city:'barcelona',
@@ -210,6 +212,15 @@
   const now = new Date(today + 'T12:00:00Z');
   let displayedMonth = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1));
   let selectedDay = '', view = 'list', layer = 'scene', selectedCity = '', enlarged = false;
+  // A continuous month range covers both the archive and all announced shows.
+  const monthNumber = date => Number(date.slice(0,4))*12 + Number(date.slice(5,7))-1;
+  const monthDate = number => new Date(Date.UTC(Math.floor(number/12), number%12,1));
+  const monthBounds = events.map(event=>monthNumber(event.date)).concat(monthNumber(today));
+  const firstBoloMonth = Math.min(...monthBounds), lastBoloMonth = Math.max(...monthBounds);
+  let boloMonth = monthNumber(upcoming[0]?.date || today), boloCity = '';
+  const boloLabel = number => monthFormat.format(monthDate(number));
+  const boloEvents = () => events.filter(event=>monthNumber(event.date)===boloMonth)
+    .sort((a,b)=>a.date.localeCompare(b.date)||(a.time||'').localeCompare(b.time||''));
   const external = (url,label) => '<a href="'+url.replaceAll('&','&amp;')+'" target="_blank" rel="noopener">'+label+'</a>';
 
   function eventList(entries, empty, withId=true) {
@@ -236,9 +247,37 @@
     const rows = selectedDay ? monthEvents.filter(event=>event.date===selectedDay) : monthEvents;
     return '<div class="cal"><div class="cal-head"><button class="radbtn" type="button" data-month="-1">Anterior</button><strong>'+monthFormat.format(displayedMonth)+'</strong><button class="radbtn" type="button" data-month="1">Següent</button></div><div class="cal-grid">'+cells+'</div></div><div aria-live="polite">'+eventList(rows,'No hi ha cites publicades aquest mes.')+'</div>';
   }
+  function boloMapContents() {
+    const rows = boloEvents();
+    const keys = [...new Set(rows.map(event=>event.city))].sort((a,b)=>cities[a].name.localeCompare(cities[b].name,'ca'));
+    if(!keys.includes(boloCity)) boloCity='';
+    const cityCount = key=>rows.filter(event=>event.city===key).length;
+    const pins = keys.map(key=>{
+      const city=cities[key], point=position(city,false), count=cityCount(key);
+      return '<button type="button" class="scene-pin bolo-pin" data-bolo-city="'+key+'" aria-pressed="'+(key===boloCity)+'" aria-label="'+city.name+' · '+count+(count===1?' bolo':' bolos')+'" title="'+city.name+'" style="left:'+(point.x/8)+'%;top:'+(point.y/7.2)+'%">'+count+'</button>';
+    }).join('');
+    const choices = keys.map(key=>'<button type="button" class="place-option" data-bolo-city="'+key+'" aria-pressed="'+(key===boloCity)+'"><span>'+cityCount(key)+'</span>'+cities[key].name+'</button>').join('');
+    const heading = boloCity ? cities[boloCity].name : 'Tots els bolos del mes';
+    return '<div class="scene-map-ui bolo-map-ui"><div class="map-plate"><div class="scene-mapbox" role="group" aria-label="Mapa de concerts de '+boloLabel(boloMonth)+'">'+pins+'</div><div class="map-footer"><span>Cartografia · '+external('https://www.naturalearthdata.com/','Natural Earth')+'</span><span>Nombre de bolos</span></div></div><div class="map-directory"><h3>'+rows.length+(rows.length===1?' bolo':' bolos')+' · '+keys.length+(keys.length===1?' ciutat':' ciutats')+'</h3><div class="place-list">'+choices+'</div>'+(boloCity?'<button type="button" class="radbtn bolo-all" data-bolo-city="all">Mostra tots els bolos</button>':'')+'<h3 class="bolo-list-label">'+heading+'</h3>'+eventList(boloCity?rows.filter(event=>event.city===boloCity):rows,'No hi ha bolos publicats aquest mes.',false)+'</div></div>';
+  }
+  function boloMap() {
+    const value=boloMonth-firstBoloMonth, max=lastBoloMonth-firstBoloMonth;
+    return '<div class="bolo-timeline"><div class="cal-head"><button type="button" class="radbtn" data-bolo-month="-1"'+(value===0?' disabled':'')+'>Anterior</button><strong id="bolo-month-label">'+boloLabel(boloMonth)+'</strong><button type="button" class="radbtn" data-bolo-month="1"'+(value===max?' disabled':'')+'>Següent</button></div><label class="sr-only" for="bolo-month">Mes dels bolos</label><input id="bolo-month" type="range" min="0" max="'+max+'" step="1" value="'+value+'" aria-valuetext="'+boloLabel(boloMonth)+'"'+(max===0?' disabled':'')+'><div class="bolo-range-ends"><span>'+boloLabel(firstBoloMonth)+'</span><span>'+boloLabel(lastBoloMonth)+'</span></div><p>Desplaça la barra per consultar bolos passats i futurs; toca una ciutat per filtrar-los.</p></div><div id="bolo-map-content" aria-live="polite">'+boloMapContents()+'</div>';
+  }
+  function updateBoloMonth(number) {
+    boloMonth=Math.max(firstBoloMonth,Math.min(lastBoloMonth,number));
+    boloCity='';
+    const slider=document.getElementById('bolo-month');
+    slider.value=String(boloMonth-firstBoloMonth);
+    slider.setAttribute('aria-valuetext',boloLabel(boloMonth));
+    document.getElementById('bolo-month-label').textContent=boloLabel(boloMonth);
+    const prev=agenda.querySelector('[data-bolo-month="-1"]'), next=agenda.querySelector('[data-bolo-month="1"]');
+    prev.disabled=boloMonth===firstBoloMonth;next.disabled=boloMonth===lastBoloMonth;
+    document.getElementById('bolo-map-content').innerHTML=boloMapContents();
+  }
   function renderAgenda() {
     document.querySelectorAll('[data-view]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.view===view)));
-    agenda.innerHTML = view==='calendar' ? calendar() : eventList(upcoming,'No hi ha concerts o sessions de rap local confirmats per als pròxims dies. Pots consultar les cites passades al calendari.');
+    agenda.innerHTML = view==='map' ? boloMap() : view==='calendar' ? calendar() : eventList(upcoming,'No hi ha concerts o sessions de rap local confirmats per als pròxims dies. Pots consultar les cites passades al calendari.');
     agenda.insertAdjacentHTML('beforeend','<p class="checked">Hores locals · Consulta les fonts de cada concert</p>');
   }
 
@@ -246,10 +285,10 @@
     return Object.keys(cities).filter(key=>layer==='scene'?cities[key].people:upcoming.some(event=>event.city===key))
       .sort((a,b)=>cities[a].name.localeCompare(cities[b].name,'ca'));
   }
-  function position(city) {
+  function position(city, useOffset=layer==='scene') {
     // Same equirectangular extent and 800 × 720 canvas as the Natural Earth basemap.
     const x = (city.lon+2.1)*800/8.1, y = (43.18-city.lat)*720/5.53;
-    const [dx,dy] = layer==='scene' && city.offset ? city.offset : [0,0];
+    const [dx,dy] = useOffset && city.offset ? city.offset : [0,0];
     return {x,y,endX:x+dx,endY:y+dy};
   }
   function pins(keys) {
@@ -312,21 +351,28 @@
       reveal(sceneMap);
       renderMap();
       if(scroll) document.getElementById('mapa')?.scrollIntoView({block:'start'});
-    } else if(hash==='agenda'){
+    } else if(hash==='agenda' || hash==='agenda-mapa'){
+      if(hash==='agenda-mapa'){view='map';renderAgenda();}
       reveal(agenda);
       if(scroll) document.getElementById('agenda')?.scrollIntoView({block:'start'});
     }
   }
   document.addEventListener('click',event=>{
-    const button=event.target.closest('[data-view],[data-month],[data-day],[data-map-layer],[data-city],[data-map-zoom],[data-open-event]');
+    const button=event.target.closest('[data-view],[data-month],[data-day],[data-map-layer],[data-city],[data-map-zoom],[data-open-event],[data-bolo-month],[data-bolo-city]');
     if(!button) return;
     const data=button.dataset;
     if(data.openEvent){
       if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey) return;
       event.preventDefault();
       location.hash='e-'+data.openEvent;
-    } else if(data.view==='map') {
-      location.hash='mapa';
+    } else if(data.boloMonth){
+      updateBoloMonth(boloMonth+Number(data.boloMonth));
+    } else if(data.boloCity){
+      boloCity=(data.boloCity==='all'||data.boloCity===boloCity)?'':data.boloCity;
+      const isPin=button.classList.contains('bolo-pin');
+      const container=document.getElementById('bolo-map-content');
+      container.innerHTML=boloMapContents();
+      container.querySelector((isPin?'.bolo-pin':'.place-option')+'[data-bolo-city="'+data.boloCity+'"]')?.focus({preventScroll:true});
     } else if(data.view){
       view=data.view;renderAgenda();
     } else if(data.month || data.day){
@@ -355,6 +401,11 @@
       renderMap();
       sceneMap.querySelector('.map-scroll').scrollTo(left,top);
       sceneMap.querySelector(focus)?.focus({preventScroll:true});
+    }
+  });
+  document.addEventListener('input',event=>{
+    if(event.target.id==='bolo-month' && view==='map'){
+      updateBoloMonth(firstBoloMonth+Number(event.target.value));
     }
   });
   window.addEventListener('hashchange',()=>route());

@@ -1,6 +1,7 @@
 'use strict';
 
 const portraits = {
+  "poggioli": {"code": "038", "file": "poggioli", "focus": "58% 50%", "caption": "Retrat en blanc i negre facilitat per Poggioli", "full": true},
   "ghetto-studio": {"code": "037", "file": "ghetto-studio-arxiu", "focus": "68% 46%", "caption": "Fotografia d’arxiu de Ghetto Studio, facilitada per Julien Leone", "credit": "Foto: Diane Fontaine"},
   "jaime-reas": {"code":"034","file":"jaime-reas","focus":"58% 36%","caption":"Jaime Reas a l’entrevista de Beat València","credit":"Beat València · imatge de l’entrevista","url":"https://beatvalencia.com/les-noves-veus-de-la-musica-valenciana-jaime-reas/"},
   "manyacaes": {"code":"035","file":"manyacaes","focus":"50% 30%","caption":"manyacaes en directe","credit":"Perfil de manyacaes al Sona9 · Enderrock","url":"https://www.enderrock.cat/sona9/grup2024/227/manyacaes"},
@@ -156,6 +157,11 @@ function photoWindow(photo, detailed = false) {
     alt: detailed ? photo.caption : '', decoding: 'async', loading: detailed ? 'eager' : 'lazy'
   });
   img.style.objectPosition = photo.focus;
+  if (detailed && photo.full) {
+    shot.style.aspectRatio = '3 / 2';
+    img.style.objectFit = 'contain';
+    img.style.filter = 'none';
+  }
   if (photo.preview) {
     img.referrerPolicy = 'no-referrer';
     img.addEventListener('error', () => {
