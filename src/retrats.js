@@ -1,6 +1,7 @@
 'use strict';
 
 const portraits = {
+  "faggot-hunters": {"code": "040", "file": "faggot-hunters", "focus": "50% 50%", "caption": "Portada de l’EP Adob pel Fruit Bord (2022)", "credit": "Fggt Hntrs · portada oficial a Apple Music", "url": "https://music.apple.com/mx/album/adob-pel-fruit-bord-ep/1630132774", "full": true},
   "ladela": {"code": "039", "file": "ladela", "focus": "49% 29%", "caption": "Retrat facilitat per LADELA", "credit": "Foto: KONOR_PIKS", "full": true},
   "poggioli": {"code": "038", "file": "poggioli", "focus": "58% 50%", "caption": "Retrat en blanc i negre facilitat per Poggioli", "full": true},
   "ghetto-studio": {"code": "037", "file": "ghetto-studio-arxiu", "focus": "68% 46%", "caption": "Fotografia d’arxiu de Ghetto Studio, facilitada per Julien Leone", "credit": "Foto: Diane Fontaine"},
