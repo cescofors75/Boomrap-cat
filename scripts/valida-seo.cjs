@@ -170,6 +170,8 @@ assert.match(read('artistes/ghetto-studio/index.html'),/Fitxa històrica, no for
 // New Vanks profile and distinct Mataró route; retain legacy map alias.
 assert.match(read('artistes/vanks/index.html'),/vanks\.webp/);
 assert.match(read('artistes/vanks/index.html'),/mQXGaPzKIt0/);
+assert.match(read('artistes/vanks/index.html'),/Vanks i bby bdass/);
+assert.match(news,/senzill amb bby bdass/);
 assert.match(read('artistes/vanks/index.html'),/FRPHJsHwnyY&amp;t=518s/);
 assert.match(read('mapa/index.html'),/Mataró[\s\S]*?href="\/artistes\/vanks"/);
 assert(get('station-pick').children.some(o=>o.value==='vanks'));
