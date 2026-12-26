@@ -40,7 +40,7 @@ const html=read('index.html');
 assert.match(html, /<nav class="station-nav"[^>]*>[^\n]*<a href="\/actualitat">Actualitat<\/a>/);
 const featured=html.match(/<\/header>\s*<main id="contingut"[^>]*>\s*(<section class="actualitat-destacada nord-intro"[\s\S]*?<\/section>)/)?.[1];
 assert(featured,'Actualitat is the first section below the existing header and player');
-assert.match(featured, /Actualitat[\s\S]*Noves fitxes al mapa · 9 novetats/);
+assert.match(featured, /Actualitat[\s\S]*Noves fitxes al mapa · 10 novetats/);
 assert.match(featured, /href="\/actualitat#noves-fitxes"/);
 assert.match(featured, /Del Nord al Sud, <span>un mateix ritme\.<\/span>/);
 assert.match(featured, /href="\/actualitat#nord-sud"/);
@@ -54,15 +54,15 @@ assert.match(nord,/no hi ha cap trobada programada/);
 assert.match(nord,/href="\/#contacte"/);
 assert.match(nord,/href="\/mapa"/);
 const updates = [...news.matchAll(/<article class="card news-card incorporation" id="fitxa-([a-z0-9-]+)">([\s\S]*?)<\/article>/g)];
-assert.deepEqual(updates.map(x=>x[1]),['faggot-hunters','ladela','poggioli','ghetto-studio','amitapis','bibi085','jaime-reas','es-pera','manyacaes']);
+assert.deepEqual(updates.map(x=>x[1]),['vanks','faggot-hunters','ladela','poggioli','ghetto-studio','amitapis','bibi085','jaime-reas','es-pera','manyacaes']);
 for (const [,id,card] of updates) {
   assert(card.includes('href="/artistes/'+id+'"'));
   assert.match(card,/href="\/#mapa-/);
   const photo=card.match(/<img src="([^"]+)"/)[1];
   assert(fs.existsSync(path.join(root,photo)));
 }
-assert.match(updates[0][2],/Arxiu històric/);
-assert.match(updates[3][2],/Arxiu històric/);
+assert.match(updates[1][2],/Arxiu històric/);
+assert.match(updates[4][2],/Arxiu històric/);
 assert.match(news, /<article class="card news-card" id="sr-a-mecagondeu">/);
 assert.match(news, /href="https:\/\/youtu\.be\/IEjC8f5mtFE"/);
 assert.doesNotMatch(news, /<iframe\b|(?:src|srcset)="https?:\/\//i);
@@ -167,6 +167,23 @@ assert.match(get('scene-map').innerHTML,/data-city="banyuls-de-la-marenda" aria-
 assert.match(get('scene-map').innerHTML,/data-person="ghetto-studio">Ghetto Studio/);
 assert.match(get('scene-map').innerHTML,/ja no està en actiu/);
 assert.match(read('artistes/ghetto-studio/index.html'),/Fitxa històrica, no formació en actiu/);
+// New Vanks profile and distinct Mataró route; retain legacy map alias.
+assert.match(read('artistes/vanks/index.html'),/vanks\.webp/);
+assert.match(read('artistes/vanks/index.html'),/mQXGaPzKIt0/);
+assert.match(read('artistes/vanks/index.html'),/FRPHJsHwnyY&amp;t=518s/);
+assert.match(read('mapa/index.html'),/Mataró[\s\S]*?href="\/artistes\/vanks"/);
+assert(get('station-pick').children.some(o=>o.value==='vanks'));
+assert(get('station-pick').children.some(o=>o.value==='vanks-disc'));
+context.location.hash='#mapa-mataro-maresme';
+vm.runInContext(read('radar.js'),context,{filename:'radar-mataro'});
+assert.match(get('scene-map').innerHTML,/data-city="mataro-maresme" aria-pressed="true"/);
+assert.match(get('scene-map').innerHTML,/data-person="vanks">Vanks/);
+assert(vm.runInContext("profile('vanks', false)",context));
+assert.equal(get('nom-fitxa').textContent,'Vanks');
+assert(!get('profile-photo').hidden);
+context.location.hash='#mapa-mataro';
+vm.runInContext(read('radar.js'),context,{filename:'radar-mataro-legacy'});
+assert.match(get('scene-map').innerHTML,/data-city="el-pont-de-suert" aria-pressed="true"/);
 // New artist, selected tracks and shared event dataset.
 assert.match(read('artistes/ladela/index.html'),/ladela\.webp/);
 assert.match(read('artistes/ladela/index.html'),/KONOR_PIKS/);
