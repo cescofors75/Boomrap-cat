@@ -39,6 +39,20 @@
 .actualitat-destacada strong{font-weight:850}
 .actualitat-destacada a{color:#8e1520;font-weight:800;text-underline-offset:.2em}
 .actualitat-destacada a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.nord-intro{display:block;padding:0;border:2px solid #151515;background:#fff9ed;box-shadow:4px 4px #a51720;margin-bottom:1.35rem}
+.nord-intro .nord-lead{padding:clamp(.85rem,2.4vw,1.65rem);background:#151515;color:#fff9ed}
+.nord-intro .nord-kicker{display:flex;align-items:center;gap:.45rem;color:#ffd54d;font:800 .77rem/1.3 var(--mono,monospace);letter-spacing:.08em;text-transform:uppercase}
+.nord-intro .nord-kicker::before{content:"";flex:0 0 1.65rem;height:.65rem;background:repeating-linear-gradient(90deg,#ff4545 0 3px,transparent 3px 6px)}
+.nord-intro .nord-headline{max-width:23ch;margin:.4rem 0 .6rem;color:#fff9ed;font:900 clamp(1.7rem,5vw,3.8rem)/.98 var(--head,system-ui,sans-serif);text-transform:uppercase;letter-spacing:-.02em;overflow-wrap:normal}
+.nord-intro .nord-headline span{color:#ffd54d}
+.nord-intro .nord-copy{max-width:52ch;margin:0;font:600 clamp(.92rem,2vw,1.07rem)/1.4 system-ui,sans-serif;color:#fff9ed}
+.nord-intro .nord-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem 1rem;margin-top:.7rem}
+.nord-intro .nord-actions a{display:inline-flex;align-items:center;min-height:44px;color:#ffd54d;font-weight:800;text-underline-offset:.18em}
+.nord-intro .nord-actions a:first-child{background:#a51720;color:white;padding:.1rem .75rem;text-decoration:none}
+.nord-intro .nord-latest{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.3rem 1rem;padding:.55rem .85rem;color:#201c1a;border-top:2px solid #151515;font-size:.88rem}
+.nord-intro .nord-latest a{display:inline-flex;align-items:center;min-height:44px}
+.nord-intro .nord-actions a:focus-visible{outline-color:#ffd54d}
+
 </style>
 <link rel="stylesheet" href="/buda.css?v=2">
 <style>#peu{align-items:center}.peu-xarxes{display:flex;gap:.35rem}.peu-xarxes a{display:grid;place-items:center;min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:4px}.peu-xarxes a:focus-visible{outline:2px solid currentColor;outline-offset:2px}</style>
@@ -64,12 +78,17 @@
  </div>
 </header>
 <main id="contingut" class="wrap console">
-<section class="actualitat-destacada" aria-labelledby="actualitat-titol">
-  <div>
-    <h2 id="actualitat-titol">Actualitat</h2>
-    <p><strong>Noves fitxes al mapa · 9 novetats</strong><br>LADELA, Poggioli, Faggot Hunters i les darreres incorporacions.</p>
+<section class="actualitat-destacada nord-intro" id="nord-sud" aria-labelledby="actualitat-titol">
+  <div class="nord-lead">
+    <p class="nord-kicker">Catalunya Nord · Actualitat</p>
+    <h2 class="nord-headline" id="actualitat-titol">Del Nord al Sud, <span>un mateix ritme.</span></h2>
+    <p class="nord-copy">Més enllà d’omplir un punt al mapa, volem crear un pont entre els MCs del nord i del sud. Comencem a fer contactes. Coneixes rap de la Catalunya Nord en català? Passa’ns un tema!</p>
+    <div class="nord-actions"><a href="/actualitat#nord-sud">Llegir el manifest ↗</a><a href="#contacte">Envia’ns una pista ↓</a></div>
   </div>
-  <a href="/actualitat#noves-fitxes" aria-label="Veure les últimes fitxes i novetats a Actualitat">Veure les novetats ↗</a>
+  <div class="nord-latest">
+    <p><strong>Noves fitxes al mapa · 9 novetats</strong><br>LADELA, Poggioli, Faggot Hunters i les darreres incorporacions.</p>
+    <a href="/actualitat#noves-fitxes" aria-label="Veure les últimes fitxes i novetats a Actualitat">Veure les novetats ↗</a>
+  </div>
 </section>
 <section class="mixtape" aria-labelledby="so"><h2 id="so">El so de Boomrap.cat</h2><p class="external-player-note" id="talls-external-note">Quan prems play es carrega el servei indicat, que pot fer servir galetes.</p><div id="talls"><!--seo-tracks:start--><ul><li><a href="https://open.spotify.com/track/7GijGAwF73vjk3tFUftHpL">PUM PUM · AMITAPIS</a></li><li><a href="https://music.apple.com/es/album/antiperico/6800171993?i=6800171994">ANTIPERICO · bibi085</a></li><li><a href="https://remedymusicvlc.bandcamp.com/track/07-senya">Senya · Jaime Reas</a></li><li><a href="https://music.apple.com/es/album/no-em-poden/6812376686?i=6812376939">NO EM PODEN · Poggioli</a></li></ul><!--seo-tracks:end--></div><a class="invjump" href="/artistes">Directori d’artistes ↗</a> <a class="invjump" href="/rap-en-catala">Sis temes per començar ↗</a> <a class="invjump" href="#contacte">Contacte ↓</a> <a class="invjump" href="#invitacions">Invitacions obertes ↓</a></section>
 <section id="buscats" class="heroes" aria-labelledby="heroes-title"><span id="herois" aria-hidden="true"></span>

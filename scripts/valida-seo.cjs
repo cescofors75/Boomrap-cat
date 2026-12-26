@@ -38,12 +38,21 @@ assert.match(read('cinta/01/index.html'), /<meta name="robots"[^>]+noindex/i);
 
 const html=read('index.html');
 assert.match(html, /<nav class="station-nav"[^>]*>[^\n]*<a href="\/actualitat">Actualitat<\/a>/);
-const featured=html.match(/<\/header>\s*<main id="contingut"[^>]*>\s*(<section class="actualitat-destacada"[\s\S]*?<\/section>)/)?.[1];
+const featured=html.match(/<\/header>\s*<main id="contingut"[^>]*>\s*(<section class="actualitat-destacada nord-intro"[\s\S]*?<\/section>)/)?.[1];
 assert(featured,'Actualitat is the first section below the existing header and player');
 assert.match(featured, /Actualitat[\s\S]*Noves fitxes al mapa · 9 novetats/);
 assert.match(featured, /href="\/actualitat#noves-fitxes"/);
+assert.match(featured, /Del Nord al Sud, <span>un mateix ritme\.<\/span>/);
+assert.match(featured, /href="\/actualitat#nord-sud"/);
+assert.match(featured, /href="#contacte"/);
 assert.doesNotMatch(featured, /<(?:iframe|img|video|audio|script)\b/i);
 const news=read('actualitat/index.html');
+const nord=news.match(/<article class="nord-feature" id="nord-sud"[\s\S]*?<\/article>/)?.[0];
+assert(nord);
+assert.match(nord,/Del Nord al Sud, <span>un mateix ritme\.<\/span>/);
+assert.match(nord,/no hi ha cap trobada programada/);
+assert.match(nord,/href="\/#contacte"/);
+assert.match(nord,/href="\/mapa"/);
 const updates = [...news.matchAll(/<article class="card news-card incorporation" id="fitxa-([a-z0-9-]+)">([\s\S]*?)<\/article>/g)];
 assert.deepEqual(updates.map(x=>x[1]),['faggot-hunters','ladela','poggioli','ghetto-studio','amitapis','bibi085','jaime-reas','es-pera','manyacaes']);
 for (const [,id,card] of updates) {
