@@ -128,10 +128,10 @@ save('djs/index.html',layout({
   title:'DJ i Turntablism · Als plats | Boomrap.cat',
   description:'DJ i turntablism dels Països Catalans: scratch, sessions, crèdits i memòria de la cultura hip-hop. Descobreix els DJs de Boomrap.cat.',
   href:'/djs',
-  body:`<section class="intro"><div class="record" aria-hidden="true"></div><p class="eyebrow">BOOMRAP.CAT · DJ / TURNTABLISM</p><h1>Als plats<span>.</span></h1><p>Scratch, sessions, tècnica i memòria. Un espai per a qui fa parlar els plats, des de les arrels fins a les noves generacions.</p></section>
+  body:`<section class="intro"><div class="record" aria-hidden="true"></div><p class="eyebrow">BOOMRAP.CAT · DJ / TURNTABLISM</p><h1>Als plats<span>.</span></h1><p>Scratch, sessions, portablism, tècnica i memòria. Un espai per a qui fa parlar els plats, des de les arrels fins a les noves generacions.</p></section>
   <nav class="directory-nav" aria-label="Explora Boomrap.cat"><a href="/">Portada</a><a href="/artistes">Artistes</a><a href="/mapa">Mapa</a><a href="/agenda">Agenda</a><a href="/actualitat">Actualitat</a></nav>
-  <section aria-labelledby="djs-titol" style="margin:1rem 0 2rem"><div class="section-top"><h2 id="djs-titol">DJs i turntablists</h2><span>${djArtists.length} ${djArtists.length===1?'fitxa':'fitxes'}</span></div><div class="cards" style="margin-top:1rem">${djCards}</div></section>
-  <section class="note"><h2>Fem memòria del turntablism</h2><p>Volem recuperar sessions, batalles, col·laboracions i la història dels DJs dels Països Catalans. Si vols formar part del directori, envia’ns una foto, la localitat amb què t’identifiques i un vídeo o tema amb els teus scratches.</p><a href="/#contacte">Contacta amb Boomrap.cat ↗</a></section>`
+  <section aria-labelledby="djs-titol" style="margin:1rem 0 2rem"><div class="section-top"><h2 id="djs-titol">DJs, col·lectius i turntablists</h2><span>${djArtists.length} ${djArtists.length===1?'fitxa':'fitxes'}</span></div><div class="cards" style="margin-top:1rem">${djCards}</div></section>
+  <section class="note"><h2>Fem memòria del turntablism</h2><p>Volem recuperar sessions, batalles, scratch amb plats portàtils, col·laboracions i la història dels DJs dels Països Catalans. Si vols formar part del directori, envia’ns una foto, la localitat amb què t’identifiques i un vídeo o tema amb els teus scratches.</p><a href="/#contacte">Contacta amb Boomrap.cat ↗</a></section>`
 }));
 const places = Object.entries(cities).map(([id,city]) => [id,city,artists.filter(([,f])=>f.map===id)])
   .filter(([, , people])=>people.length).sort((a,b)=>a[1].name.localeCompare(b[1].name,'ca'));

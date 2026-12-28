@@ -1,6 +1,11 @@
 'use strict';
 
 const portraits = {
+  "dj-tillo": {"code": "044", "file": "dj-tillo", "focus": "50% 50%", "caption": "Gràfica editorial de Boomrap.cat · pendent de retrat facilitat per l’artista", "full": true},
+  "none": {"code": "045", "file": "none", "focus": "50% 50%", "caption": "Gràfica editorial de Boomrap.cat · pendent de retrat facilitat per l’artista", "full": true},
+  "dj-marc": {"code": "046", "file": "dj-marc", "focus": "50% 50%", "caption": "Gràfica editorial de Boomrap.cat · pendent de retrat facilitat per l’artista", "full": true},
+  "skratch-comando": {"code": "047", "file": "skratch-comando", "focus": "50% 50%", "caption": "Gràfica editorial de Boomrap.cat · pendent de retrat facilitat per l’artista", "full": true},
+  "tito-juanpe": {"code": "048", "file": "tito-juanpe", "focus": "50% 50%", "caption": "Gràfica editorial de Boomrap.cat · pendent de retrat facilitat per l’artista", "full": true},
   "dj-can": {"code": "043", "file": "dj-can", "focus": "68% 50%", "caption": "DJ Can als plats · fotografia facilitada per DJ Can", "full": true},
   "white-t": {"code": "042", "file": "white-t", "focus": "50% 24%", "caption": "Retrat facilitat per White T", "full": true},
   "vanks": {"code": "041", "file": "vanks", "focus": "50% 34%", "caption": "Retrat facilitat per Vanks", "full": true},

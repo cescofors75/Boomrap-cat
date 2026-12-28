@@ -40,7 +40,7 @@ const html=read('index.html');
 assert.match(html, /<nav class="station-nav"[^>]*>[^\n]*<a href="\/actualitat">Actualitat<\/a>/);
 const featured=html.match(/<\/header>\s*<main id="contingut"[^>]*>\s*(<section class="actualitat-destacada nord-intro"[\s\S]*?<\/section>)/)?.[1];
 assert(featured,'Actualitat is the first section below the existing header and player');
-assert.match(featured, /Actualitat[\s\S]*Noves fitxes al mapa · 12 novetats/);
+assert.match(featured, /Actualitat[\s\S]*Noves fitxes al mapa · 13 novetats/);
 assert.match(featured, /href="\/actualitat#noves-fitxes"/);
 assert.match(featured, /Del Nord al Sud, <span>un mateix ritme\.<\/span>/);
 assert.match(featured, /href="\/actualitat#nord-sud"/);
@@ -54,15 +54,15 @@ assert.match(nord,/no hi ha cap trobada programada/);
 assert.match(nord,/href="\/#contacte"/);
 assert.match(nord,/href="\/mapa"/);
 const updates = [...news.matchAll(/<article class="card news-card incorporation" id="fitxa-([a-z0-9-]+)">([\s\S]*?)<\/article>/g)];
-assert.deepEqual(updates.map(x=>x[1]),['dj-can','white-t','vanks','faggot-hunters','ladela','poggioli','ghetto-studio','amitapis','bibi085','jaime-reas','es-pera','manyacaes']);
+assert.deepEqual(updates.map(x=>x[1]),['skratch-comando','dj-can','white-t','vanks','faggot-hunters','ladela','poggioli','ghetto-studio','amitapis','bibi085','jaime-reas','es-pera','manyacaes']);
 for (const [,id,card] of updates) {
   assert(card.includes('href="/artistes/'+id+'"'));
   assert.match(card,/href="\/#mapa-/);
   const photo=card.match(/<img src="([^"]+)"/)[1];
   assert(fs.existsSync(path.join(root,photo)));
 }
-assert.match(updates[3][2],/Arxiu històric/);
-assert.match(updates[6][2],/Arxiu històric/);
+assert.match(updates[4][2],/Arxiu històric/);
+assert.match(updates[7][2],/Arxiu històric/);
 assert.match(news, /<article class="card news-card" id="sr-a-mecagondeu">/);
 assert.match(news, /href="https:\/\/youtu\.be\/IEjC8f5mtFE"/);
 assert.doesNotMatch(news, /<iframe\b|(?:src|srcset)="https?:\/\//i);
@@ -196,6 +196,18 @@ assert.match(get('scene-map').innerHTML,/data-person="dj-can">DJ Can/);
 assert(vm.runInContext("profile('dj-can', false)",context));
 assert.equal(get('nom-fitxa').textContent,'DJ Can');
 assert(!get('profile-photo').hidden);
+// All five editorial Lloret profiles and their actual map links.
+context.location.hash='#mapa-lloret-de-mar';
+vm.runInContext(read('radar.js'),context,{filename:'radar-lloret'});
+for(const id of ['dj-tillo','none','dj-marc','skratch-comando','tito-juanpe']){
+  assert(djs.includes('href="/artistes/'+id+'"'));
+  assert(get('scene-map').innerHTML.includes('data-person="'+id+'"'));
+  assert(routes.has('/artistes/'+id));
+  assert(vm.runInContext("profile('"+id+"', false)",context));
+  assert(!get('profile-photo').hidden);
+}
+assert.match(djs,/6 fitxes/);
+assert.match(djs,/portablism/);
 // New Vanks profile and distinct Mataró route; retain legacy map alias.
 assert.match(read('artistes/vanks/index.html'),/vanks\.webp/);
 assert.match(read('artistes/vanks/index.html'),/mQXGaPzKIt0/);
