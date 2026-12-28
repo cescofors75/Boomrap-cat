@@ -21,7 +21,7 @@ const external = (label, href) => {
 };
 const artists = Object.entries(fitxes).sort((a,b) => a[1].name.localeCompare(b[1].name,'ca'));
 const displayRole = f => f.role === 'GRUP' ? 'Grup' : f.role;
-const siteNav = '<nav class="directory-nav" aria-label="Més seccions de Boomrap.cat"><a href="/#emissora">Emissora</a><a href="/mapa">Mapa</a><a href="/agenda">Agenda</a><a href="/rap-en-catala">Guia d’escolta</a><a href="/connexions">Connexions</a></nav>';
+const siteNav = '<nav class="directory-nav" aria-label="Més seccions de Boomrap.cat"><a href="/#emissora">Emissora</a><a href="/mapa">Mapa</a><a href="/agenda">Agenda</a><a href="/rap-en-catala">Guia d’escolta</a><a href="/connexions">Connexions</a><a href="/djs">DJs</a></nav>';
 function layout({title, description, href, body, json}) {
   const url = origin + href;
   const data = json ? `<script type="application/ld+json">${JSON.stringify(json).replace(/</g,'\\u003c')}</script>` : '';
@@ -109,7 +109,7 @@ for (const [id,f] of artists) {
   const caption = [esc(photo.caption),credit,license].filter(Boolean).join(' · ');
   const figure = '<figure style="margin:.75rem 0;max-width:38rem"><img src="'+imagePath+'" alt="'+esc(photo.caption || f.name)+'" style="display:block;width:100%;height:auto" decoding="async"><figcaption>'+caption+'</figcaption></figure>';
   const play=external('Escolta «'+f.song+'»',f.listenUrl);
-  const body=`<nav class="directory-nav" aria-label="Ruta de navegació"><a href="/">Portada</a><a href="/artistes">Artistes</a><span aria-current="page">${name}</span></nav>
+  const body=`<nav class="directory-nav" aria-label="Ruta de navegació"><a href="/">Portada</a><a href="/artistes">Artistes</a>${f.section==='djs'?'<a href="/djs">DJ / Turntablism</a>':''}<span aria-current="page">${name}</span></nav>
 <section class="intro profile-intro"><p class="eyebrow">FITXA D’ARTISTA · ${esc(displayRole(f))}</p><h1>${name}</h1><p>${place}</p></section>
 <section class="fitxa-seo"><h2>Obra de referència</h2>${figure}<p>${esc(f.work)}</p><p>${esc(f.why)}</p><p class="main-play">${play}</p>${linkList(themes)}</section>
 ${related.length ? '<section class="fitxa-seo"><h2>Fitxes relacionades</h2>'+linkList(related)+'</section>' : ''}
@@ -117,6 +117,22 @@ ${sources.length ? '<section class="fitxa-seo"><h2>Fonts i enllaços</h2>'+linkL
 <nav class="directory-nav" aria-label="Fitxa al fanzín"><a href="/#${id}">Obre la fitxa al fanzín i vota</a><a href="/#mapa-${esc(f.map)}">Veure al mapa</a><a href="/#emissora">Emissora</a></nav>`;
   save(href.slice(1)+'/index.html',layout({title,description,href,body,json}));
 }
+// Dedicated catalogue for turntablists, expandable by setting section:'djs' in fitxes.
+const djArtists = artists.filter(([,f])=>f.section==='djs');
+const djCards = djArtists.map(([id,f])=>{
+  const photo=portraits[id];
+  const src='/assets/retrats/'+photo.file+'.webp';
+  return `<article class="card" style="max-width:38rem"><figure style="margin:-1rem -1rem .7rem;border-bottom:2px solid currentColor;background:#191818"><a href="${route(id)}"><img src="${esc(src)}" alt="${esc(photo.caption)}" loading="lazy" decoding="async" style="display:block;width:100%;aspect-ratio:1;object-fit:contain;object-position:${esc(photo.focus || '50% 50%')}"></a><figcaption style="padding:.4rem .8rem;font-size:.75rem;color:#f5f2ea">${esc(photo.caption)}</figcaption></figure><p class="eyebrow">${esc(displayRole(f))}</p><h3><a href="${route(id)}">${esc(f.name)}</a></h3><p class="meta">${esc(f.place)}</p><p>${esc(f.work)}</p><div style="display:flex;flex-wrap:wrap;gap:.45rem 1rem;margin-top:auto"><a class="source" href="${route(id)}">Obre la fitxa ↗</a><a class="source" href="/#mapa-${esc(f.map)}">Mapa</a><a class="source" href="${esc(f.listenUrl)}">Escolta el tema ↗</a></div></article>`;
+}).join('\n');
+save('djs/index.html',layout({
+  title:'DJ i Turntablism · Als plats | Boomrap.cat',
+  description:'DJ i turntablism dels Països Catalans: scratch, sessions, crèdits i memòria de la cultura hip-hop. Descobreix els DJs de Boomrap.cat.',
+  href:'/djs',
+  body:`<section class="intro"><div class="record" aria-hidden="true"></div><p class="eyebrow">BOOMRAP.CAT · DJ / TURNTABLISM</p><h1>Als plats<span>.</span></h1><p>Scratch, sessions, tècnica i memòria. Un espai per a qui fa parlar els plats, des de les arrels fins a les noves generacions.</p></section>
+  <nav class="directory-nav" aria-label="Explora Boomrap.cat"><a href="/">Portada</a><a href="/artistes">Artistes</a><a href="/mapa">Mapa</a><a href="/agenda">Agenda</a><a href="/actualitat">Actualitat</a></nav>
+  <section aria-labelledby="djs-titol" style="margin:1rem 0 2rem"><div class="section-top"><h2 id="djs-titol">DJs i turntablists</h2><span>${djArtists.length} ${djArtists.length===1?'fitxa':'fitxes'}</span></div><div class="cards" style="margin-top:1rem">${djCards}</div></section>
+  <section class="note"><h2>Fem memòria del turntablism</h2><p>Volem recuperar sessions, batalles, col·laboracions i la història dels DJs dels Països Catalans. Si vols formar part del directori, envia’ns una foto, la localitat amb què t’identifiques i un vídeo o tema amb els teus scratches.</p><a href="/#contacte">Contacta amb Boomrap.cat ↗</a></section>`
+}));
 const places = Object.entries(cities).map(([id,city]) => [id,city,artists.filter(([,f])=>f.map===id)])
   .filter(([, , people])=>people.length).sort((a,b)=>a[1].name.localeCompare(b[1].name,'ca'));
 for (const [,f] of artists) if (!Object.hasOwn(cities,f.map)) throw new Error('Localització desconeguda: '+f.map);
@@ -182,5 +198,5 @@ function setFallback(html,id,content) {
 let homeHtml=home.replace(marker,(_,a,b)=>a+'\n'+fallback+'\n'+b);
 for (const [id,content] of [['map',mapFallback],['agenda',agendaFallback],['tracks',trackFallback]]) homeHtml=setFallback(homeHtml,id,content);
 save('index.html',homeHtml);
-const locations=['/','/artistes','/connexions','/mapa','/agenda','/rap-en-catala','/actualitat',...artists.map(([id])=>route(id))];
+const locations=['/','/artistes','/connexions','/mapa','/agenda','/rap-en-catala','/actualitat','/djs',...artists.map(([id])=>route(id))];
 save('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+locations.map(url=>'  <url><loc>'+origin+url+'</loc></url>').join('\n')+'\n</urlset>\n');
