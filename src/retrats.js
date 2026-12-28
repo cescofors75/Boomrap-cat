@@ -1,11 +1,11 @@
 'use strict';
 
 const portraits = {
-  "dj-tillo": {"code": "044", "file": "dj-tillo", "focus": "50% 50%", "caption": "Gràfica editorial de Boomrap.cat · pendent de retrat facilitat per l’artista", "full": true},
-  "none": {"code": "045", "file": "none", "focus": "50% 50%", "caption": "Gràfica editorial de Boomrap.cat · pendent de retrat facilitat per l’artista", "full": true},
-  "dj-marc": {"code": "046", "file": "dj-marc", "focus": "50% 50%", "caption": "Gràfica editorial de Boomrap.cat · pendent de retrat facilitat per l’artista", "full": true},
-  "skratch-comando": {"code": "047", "file": "skratch-comando", "focus": "50% 50%", "caption": "Gràfica editorial de Boomrap.cat · pendent de retrat facilitat per l’artista", "full": true},
-  "tito-juanpe": {"code": "048", "file": "tito-juanpe", "focus": "50% 50%", "caption": "Gràfica editorial de Boomrap.cat · pendent de retrat facilitat per l’artista", "full": true},
+  "dj-tillo": {"code": "044", "file": "dj-tillo-retrat", "focus": "50% 50%", "caption": "DJ Tillo amb un tocadiscs", "credit": "Foto promocional · Trasnosound", "url": "https://www.trasnosound.com/artists/dj-tillo-2/", "full": true},
+  "none": {"code": "045", "file": "none-retrat", "focus": "36% 35%", "caption": "NoNe actuant en directe", "credit": "Music & Friends · Cesco.dev", "url": "https://www.cesco.dev/music-friends?lang=ca", "full": true},
+  "dj-marc": {"code": "046", "file": "dj-marc-retrat", "focus": "64% 38%", "caption": "DJ Marc · retrat del perfil de DJ Swing", "credit": "Perfil de DJ Swing · Bandcamp", "url": "https://bandcamp.com/djswing", "full": true},
+  "skratch-comando": {"code": "047", "file": "skratch-comando-retrat", "focus": "50% 48%", "caption": "Skratch Comando · fotografia promocional d’arxiu (2001)", "credit": "Cortesia de BOA · La Factoría del Ritmo", "url": "https://www.lafactoriadelritmo.com/skratch-comando/habilidad-en-los-platos/", "full": true},
+  "tito-juanpe": {"code": "048", "file": "tito-juanpe-retrat", "focus": "56% 37%", "caption": "TiTo JuanPe al sampler", "credit": "Cala Carmen Studio · Bandcamp", "url": "https://calacarmenestudio.bandcamp.com/", "full": true},
   "dj-can": {"code": "043", "file": "dj-can", "focus": "68% 50%", "caption": "DJ Can als plats · fotografia facilitada per DJ Can", "full": true},
   "white-t": {"code": "042", "file": "white-t", "focus": "50% 24%", "caption": "Retrat facilitat per White T", "full": true},
   "vanks": {"code": "041", "file": "vanks", "focus": "50% 34%", "caption": "Retrat facilitat per Vanks", "full": true},

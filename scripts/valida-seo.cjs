@@ -201,6 +201,8 @@ context.location.hash='#mapa-lloret-de-mar';
 vm.runInContext(read('radar.js'),context,{filename:'radar-lloret'});
 for(const id of ['dj-tillo','none','dj-marc','skratch-comando','tito-juanpe']){
   assert(djs.includes('href="/artistes/'+id+'"'));
+  assert(djs.includes('/assets/retrats/'+id+'-retrat.webp'));
+  assert(read('artistes/'+id+'/index.html').includes('/assets/retrats/'+id+'-retrat.webp'));
   assert(get('scene-map').innerHTML.includes('data-person="'+id+'"'));
   assert(routes.has('/artistes/'+id));
   assert(vm.runInContext("profile('"+id+"', false)",context));
