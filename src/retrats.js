@@ -1,6 +1,7 @@
 'use strict';
 
 const portraits = {
+  "white-t": {"code": "042", "file": "white-t", "focus": "50% 24%", "caption": "Retrat facilitat per White T", "full": true},
   "vanks": {"code": "041", "file": "vanks", "focus": "50% 34%", "caption": "Retrat facilitat per Vanks", "full": true},
   "faggot-hunters": {"code": "040", "file": "faggot-hunters", "focus": "50% 50%", "caption": "Portada de l’EP Adob pel Fruit Bord (2022)", "credit": "Fggt Hntrs · portada oficial a Apple Music", "url": "https://music.apple.com/mx/album/adob-pel-fruit-bord-ep/1630132774", "full": true},
   "ladela": {"code": "039", "file": "ladela", "focus": "49% 29%", "caption": "Retrat facilitat per LADELA", "credit": "Foto: KONOR_PIKS", "full": true},
