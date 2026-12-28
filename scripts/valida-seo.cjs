@@ -266,6 +266,26 @@ get('bolo-month').value=String(monthNumber('2027-02')-firstMonth);
 for(const fn of documentListeners.input) fn({target:get('bolo-month')});
 assert.match(get('bolo-map-content').innerHTML,/Chypers/);
 assert.doesNotMatch(get('bolo-map-content').innerHTML,/Poggioli/);
+// White T: artist-confirmed March show, no invented time, lineup or ticket link.
+const whiteShow=eventData.events.find(e=>e.id==='white-t-poppcc');
+assert(whiteShow);
+assert.equal(whiteShow.date,'2027-03-19');
+assert.equal(whiteShow.venue,'Sala Upload');
+assert.equal(whiteShow.city,'barcelona');
+assert(!whiteShow.time);
+assert.equal(eventData.events.filter(e=>e.id==='white-t-poppcc').length,1);
+assert.match(read('agenda/index.html'), /id="white-t-poppcc"[\s\S]*?<time datetime="2027-03-19">19 de març del 2027<\/time>/);
+assert.match(html, /href="\/agenda#white-t-poppcc"/);
+get('bolo-month').value=String(monthNumber('2027-03')-firstMonth);
+for(const fn of documentListeners.input) fn({target:get('bolo-month')});
+assert.match(get('bolo-map-content').innerHTML,/data-bolo-city="barcelona"/);
+assert.match(get('bolo-map-content').innerHTML,/data-bolo-city="bocairent"/);
+assert.match(get('bolo-map-content').innerHTML,/White T · POPPCC/);
+assert.match(get('bolo-map-content').innerHTML,/Hora, cartell complet i entrades pendents/);
+assert.match(get('bolo-map-content').innerHTML,/Jaime Reas/);
+for (const fn of documentListeners.click) fn({target:{closest:()=>filter}});
+assert.match(get('bolo-map-content').innerHTML,/White T · POPPCC/);
+assert.doesNotMatch(get('bolo-map-content').innerHTML,/Jaime Reas/);
 for (const route of [...routes].filter(route=>route.startsWith('/artistes/'))) {
   const page = read(route.slice(1)+'/index.html');
   const img = page.match(/<figure[^>]*><img src="(\/assets\/retrats\/[\w.-]+)"/);

@@ -169,6 +169,7 @@
   }
 };
   const events = [
+    {"id": "white-t-poppcc", "title": "White T · POPPCC", "date": "2027-03-19", "venue": "Sala Upload", "city": "barcelona", "note": "Concert confirmat per l’artista dins del festival POPPCC. Hora, cartell complet i entrades pendents de publicació.", "sources": [["Programació de la sala (pendent d’anunci)", "https://sala-upload.com/ca/agenda/"], ["Fitxa de White T", "https://boomrap.cat/artistes/white-t"]]},
     {"id": "poggioli-laut", "title": "Poggioli · COM HO FÈIEM ABANS", "date": "2027-01-28", "time": "21:00", "venue": "LAUT", "city": "barcelona", "note": "Concert de presentació del disc confirmat per l’artista. Carrer de Vila i Vilà, 63. Consulta les entrades i les condicions d’accés.", "sources": [["Entrades i informació · Baila.fm", "https://www.baila.fm/es/evento/poggioli-com-ho-feiem-abans-barcelona-2027"], ["Programació · LAUT", "https://laut.es/concert"], ["Fitxa de Poggioli", "https://boomrap.cat/artistes/poggioli"]]},
     {
       id:'astral-radio',title:'Astral Radio + Thisorder',date:'2026-12-05',time:'01:00',
