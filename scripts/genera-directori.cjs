@@ -66,7 +66,8 @@ function save(rel, html) {
 function linkList(items) {
   return items.length ? '<ul>'+items.map(x=>'<li>'+x+'</li>').join('')+'</ul>' : '';
 }
-const rows = artists.map(([id,f]) => `<li><h2><a href="${route(id)}">${esc(f.name)}</a></h2><p>${esc(displayRole(f))} · ${esc(f.place)}</p>${external('Escolta «'+f.song+'»',f.listenUrl)}</li>`).join('\n');
+const detail = (...items) => items.filter(Boolean).join(' · ');
+const rows = artists.map(([id,f]) => `<li><h2><a href="${route(id)}">${esc(f.name)}</a></h2><p>${esc(detail(displayRole(f),f.place))}</p>${external('Escolta «'+f.song+'»',f.listenUrl)}</li>`).join('\n');
 save('artistes/index.html',layout({
   title:'Artistes de rap dels Països Catalans | Boomrap.cat',
   description:'Directori del fanzín Boomrap.cat: descobreix MC, grups i productors dels Països Catalans, escolta un tema i obre la seva fitxa.',
@@ -78,9 +79,11 @@ ${rows}
 }));
 for (const [id,f] of artists) {
   const href=route(id), canonical=origin+href;
-  const name=esc(f.name), place=esc(f.place);
-  const title=f.name+' · '+f.place+' | Boomrap.cat';
-  const lead=f.name+' · '+displayRole(f)+' · '+f.place+'. Escolta «'+f.song+'».';
+  const name=esc(f.name);
+  const place=f.place ? '<p>'+esc(f.place)+'</p>' : '';
+  const mapLink=f.map ? '<a href="/#mapa-'+esc(f.map)+'">Veure al mapa</a>' : '';
+  const title=detail(f.name,f.place || displayRole(f))+' | Boomrap.cat';
+  const lead=detail(f.name,displayRole(f),f.place)+'. Escolta «'+f.song+'».';
   const context=f.why?.split(/(?<=[.!?])\s+/)[0] || '';
   const description=context && (lead+' '+context).length <= 185 ? lead+' '+context : lead;
   const versions = [...portada.filter(t=>t.artists.includes(id)), ...f.extraTracks||[]];
@@ -110,11 +113,11 @@ for (const [id,f] of artists) {
   const figure = '<figure style="margin:.75rem 0;max-width:38rem"><img src="'+imagePath+'" alt="'+esc(photo.caption || f.name)+'" style="display:block;width:100%;height:auto" decoding="async"><figcaption>'+caption+'</figcaption></figure>';
   const play=external('Escolta «'+f.song+'»',f.listenUrl);
   const body=`<nav class="directory-nav" aria-label="Ruta de navegació"><a href="/">Portada</a><a href="/artistes">Artistes</a>${f.section==='djs'?'<a href="/djs">DJ / Turntablism</a>':''}<span aria-current="page">${name}</span></nav>
-<section class="intro profile-intro"><p class="eyebrow">FITXA D’ARTISTA · ${esc(displayRole(f))}</p><h1>${name}</h1><p>${place}</p></section>
+<section class="intro profile-intro"><p class="eyebrow">FITXA D’ARTISTA · ${esc(displayRole(f))}</p><h1>${name}</h1>${place}</section>
 <section class="fitxa-seo"><h2>Obra de referència</h2>${figure}<p>${esc(f.work)}</p><p>${esc(f.why)}</p><p class="main-play">${play}</p>${linkList(themes)}</section>
 ${related.length ? '<section class="fitxa-seo"><h2>Fitxes relacionades</h2>'+linkList(related)+'</section>' : ''}
 ${sources.length ? '<section class="fitxa-seo"><h2>Fonts i enllaços</h2>'+linkList(sources)+'</section>' : ''}
-<nav class="directory-nav" aria-label="Fitxa al fanzín"><a href="/#${id}">Obre la fitxa al fanzín i vota</a><a href="/#mapa-${esc(f.map)}">Veure al mapa</a><a href="/#emissora">Emissora</a></nav>`;
+<nav class="directory-nav" aria-label="Fitxa al fanzín"><a href="/#${id}">Obre la fitxa al fanzín i vota</a>${mapLink}<a href="/#emissora">Emissora</a></nav>`;
   save(href.slice(1)+'/index.html',layout({title,description,href,body,json}));
 }
 // Dedicated catalogue for turntablists, expandable by setting section:'djs' in fitxes.
@@ -135,7 +138,11 @@ save('djs/index.html',layout({
 }));
 const places = Object.entries(cities).map(([id,city]) => [id,city,artists.filter(([,f])=>f.map===id)])
   .filter(([, , people])=>people.length).sort((a,b)=>a[1].name.localeCompare(b[1].name,'ca'));
-for (const [,f] of artists) if (!Object.hasOwn(cities,f.map)) throw new Error('Localització desconeguda: '+f.map);
+// Només el parell null explícit permet publicar una fitxa sense municipi confirmat.
+for (const [,f] of artists) {
+  if (f.map === null && f.place === null && f.section !== 'djs') continue;
+  if (!f.place || !Object.hasOwn(cities,f.map)) throw new Error('Localització desconeguda: '+f.map);
+}
 const byDate = [...events].sort((a,b)=>b.date.localeCompare(a.date));
 const dateFmt = new Intl.DateTimeFormat('ca-ES',{dateStyle:'long',timeZone:'UTC'});
 const showTitle = event => event.title.replaceAll('&amp;','&');
@@ -184,7 +191,7 @@ save('rap-en-catala/index.html',layout({
   ${guideRows}`
 }));
 const home = fs.readFileSync(path.join(root,'index.html'),'utf8');
-const fallback = artists.map(([id,f])=>`<article><h3><a href="${route(id)}">${esc(f.name)}</a></h3><p>${esc(f.place)} · ${esc(f.work)}</p>${external('Escolta «'+f.song+'»',f.listenUrl)}</article>`).join('\n');
+const fallback = artists.map(([id,f])=>`<article><h3><a href="${route(id)}">${esc(f.name)}</a></h3><p>${esc(detail(f.place,f.work))}</p>${external('Escolta «'+f.song+'»',f.listenUrl)}</article>`).join('\n');
 const marker = /(<div id="hero-cards" [^>]+>)[\s\S]*?(<\/div>\n <p id="catalog-empty")/;
 if (!marker.test(home)) throw new Error('Falta el catàleg HTML inicial');
 const mapFallback = linkList(places.map(([,city,people])=>`<strong>${esc(city.name)}</strong>: ${placeLinks(people).join(' · ')}`));

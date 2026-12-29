@@ -40,7 +40,7 @@ const html=read('index.html');
 assert.match(html, /<nav class="station-nav"[^>]*>[^\n]*<a href="\/actualitat">Actualitat<\/a>/);
 const featured=html.match(/<\/header>\s*<main id="contingut"[^>]*>\s*(<section class="actualitat-destacada nord-intro"[\s\S]*?<\/section>)/)?.[1];
 assert(featured,'Actualitat is the first section below the existing header and player');
-assert.match(featured, /Actualitat[\s\S]*Noves fitxes al mapa · 13 novetats/);
+assert.match(featured, /Actualitat[\s\S]*Novetats del fanzín · 14 entrades/);
 assert.match(featured, /href="\/actualitat#noves-fitxes"/);
 assert.match(featured, /Del Nord al Sud, <span>un mateix ritme\.<\/span>/);
 assert.match(featured, /href="\/actualitat#nord-sud"/);
@@ -54,15 +54,17 @@ assert.match(nord,/no hi ha cap trobada programada/);
 assert.match(nord,/href="\/#contacte"/);
 assert.match(nord,/href="\/mapa"/);
 const updates = [...news.matchAll(/<article class="card news-card incorporation" id="fitxa-([a-z0-9-]+)">([\s\S]*?)<\/article>/g)];
-assert.deepEqual(updates.map(x=>x[1]),['skratch-comando','dj-can','white-t','vanks','faggot-hunters','ladela','poggioli','ghetto-studio','amitapis','bibi085','jaime-reas','es-pera','manyacaes']);
+assert.deepEqual(updates.map(x=>x[1]),['bader','skratch-comando','dj-can','white-t','vanks','faggot-hunters','ladela','poggioli','ghetto-studio','amitapis','bibi085','jaime-reas','es-pera','manyacaes']);
 for (const [,id,card] of updates) {
   assert(card.includes('href="/artistes/'+id+'"'));
-  assert.match(card,/href="\/#mapa-/);
+  if (id==='bader') assert.doesNotMatch(card,/href="\/#mapa-/);
+  else assert.match(card,/href="\/#mapa-/);
   const photo=card.match(/<img src="([^"]+)"/)[1];
   assert(fs.existsSync(path.join(root,photo)));
 }
-assert.match(updates[4][2],/Arxiu històric/);
-assert.match(updates[7][2],/Arxiu històric/);
+for (const id of ['faggot-hunters','ghetto-studio']) {
+  assert.match(updates.find(row=>row[1]===id)[2],/Arxiu històric/);
+}
 assert.match(news, /<article class="card news-card" id="sr-a-mecagondeu">/);
 assert.match(news, /href="https:\/\/youtu\.be\/IEjC8f5mtFE"/);
 assert.doesNotMatch(news, /<iframe\b|(?:src|srcset)="https?:\/\//i);
@@ -167,6 +169,28 @@ assert.match(get('scene-map').innerHTML,/data-city="banyuls-de-la-marenda" aria-
 assert.match(get('scene-map').innerHTML,/data-person="ghetto-studio">Ghetto Studio/);
 assert.match(get('scene-map').innerHTML,/ja no està en actiu/);
 assert.match(read('artistes/ghetto-studio/index.html'),/Fitxa històrica, no formació en actiu/);
+// Bader publishes without a location until the artist confirms one.
+const bader=read('artistes/bader/index.html');
+assert.match(bader,/bader-moises\.jpg/);
+assert(bader.includes('https://www.tiktok.com/@bader_vm'));
+assert.doesNotMatch(bader,/null|undefined|#mapa-/);
+assert(!read('mapa/index.html').includes('/artistes/bader'));
+assert(vm.runInContext("profile('bader', false)",context));
+assert.equal(get('rol-fitxa').textContent,'Rap en català');
+assert.equal(get('lloc-fitxa').children.length,0);
+assert(get('lloc-fitxa').hidden);
+for (const [key,title,album] of [['bader','Moisès','B0HW8SD4BK'],['bader-firecracker','FIRECRACKER','B0HSM7NFX7']]) {
+  const url='https://music.amazon.es/albums/'+album;
+  assert(bader.includes('href="'+url+'">Escolta «'+title+'»'));
+  assert(get('station-pick').children.some(o=>o.value===key && o.label==='Bader — '+title));
+  get('station-pick').value=key;
+  for (const fn of get('station-pick').handlers.change) fn();
+  assert.match(get('station-play').textContent,/Amazon Music/);
+  click(get('station-play'));
+  assert.equal(externalOpens.at(-1)[0],url);
+}
+assert(vm.runInContext("profile('amitapis', false)",context));
+assert(!get('lloc-fitxa').hidden);
 // White T: official track, supplied portrait, city pin and dial.
 assert.match(read('artistes/white-t/index.html'),/white-t\.webp/);
 assert.match(read('artistes/white-t/index.html'),/Flow 1900/);

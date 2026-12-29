@@ -32,6 +32,8 @@
         provider = 'Apple Music';
         const apple = new URL(url); apple.hostname='embed.music.apple.com';
         embed=apple.href;
+      } else if (url.hostname === 'music.amazon.es') {
+        provider = 'Amazon Music';
       } else if (['www.youtube.com','youtube.com','m.youtube.com'].includes(url.hostname) && url.searchParams.get('v')) {
         provider='YouTube';
         const youtube = new URL('https://www.youtube-nocookie.com/embed/'+url.searchParams.get('v'));

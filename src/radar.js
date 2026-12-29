@@ -206,6 +206,7 @@
   const agenda = document.getElementById('radar-content');
   const sceneMap = document.getElementById('scene-map');
   for (const [id, artist] of Object.entries(fitxes)) {
+    if (artist.map === null) continue;
     const city = cities[artist.map];
     (city.people ??= []).push([id, artist.name]);
   }

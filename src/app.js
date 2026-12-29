@@ -59,12 +59,15 @@ function profile(id, focus=true) {
   showRhyme(f);
   get('band-members').hidden=id!=='hereus';
   get('nom-fitxa').textContent=f.name;
-  get('rol-fitxa').textContent=f.role+' · '+f.place;
+  get('rol-fitxa').textContent=[f.role,f.place].filter(Boolean).join(' · ');
   get('obra-fitxa').textContent=f.work;
   get('bio-fitxa').textContent=f.why;
   const place=get('lloc-fitxa');
-  const placeLink=el('a','Al mapa · '+f.place,{href:'#mapa-'+f.map});
-  place.replaceChildren(placeLink,...(f.locationSource ? [external('Font del vincle territorial',f.locationSource)] : []));
+  place.hidden=!f.map;
+  place.replaceChildren(
+    ...(f.map ? [el('a','Al mapa · '+f.place,{href:'#mapa-'+f.map})] : []),
+    ...(f.locationSource ? [external('Font del vincle territorial',f.locationSource)] : [])
+  );
   const relatives=id==='hereus'?[]:(f.credits||[]);
   get('relacions').replaceChildren(...relatives.map(k=>el('a',fitxes[k].name,{href:'#'+k,'data-person':k})));
   const listen=el('button','Escolta «'+(f.song)+'»',{type:'button',class:'button cream','data-track':id});

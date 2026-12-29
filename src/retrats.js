@@ -1,6 +1,7 @@
 'use strict';
 
 const portraits = {
+  "bader": {"code": "049", "src": "assets/retrats/bader-moises.jpg", "focus": "50% 50%", "caption": "Portada de «Moisès» (2026)", "credit": "Bader · CabrenysRecords, via Amazon Music", "url": "https://music.amazon.es/albums/B0HW8SD4BK", "full": true},
   "dj-tillo": {"code": "044", "file": "dj-tillo-retrat", "focus": "50% 50%", "caption": "DJ Tillo amb un tocadiscs", "credit": "Foto promocional · Trasnosound", "url": "https://www.trasnosound.com/artists/dj-tillo-2/", "full": true},
   "none": {"code": "045", "file": "none-retrat", "focus": "36% 35%", "caption": "NoNe actuant en directe", "credit": "Music & Friends · Cesco.dev", "url": "https://www.cesco.dev/music-friends?lang=ca", "full": true},
   "dj-marc": {"code": "046", "file": "dj-marc-retrat", "focus": "64% 38%", "caption": "DJ Swing · retrat del seu perfil", "credit": "Perfil de DJ Swing · Bandcamp", "url": "https://bandcamp.com/djswing", "full": true},
@@ -192,7 +193,7 @@ function artistCard(id) {
   if (photo?.code) shot.append(el('span','BR / '+photo.code,{class:'card-code'}));
   const slip=el('span','',{class:'card-slip'});
   const title=el('span','',{class:'card-title'});
-  title.append(el('strong',f.name),el('small',f.place+' · '+f.role));
+  title.append(el('strong',f.name),el('small',[f.place,f.role].filter(Boolean).join(' · ')));
   const basis=el('span','',{class:'card-evidence'});
   basis.append(el('small','OBRA'),el('span',f.work));
   slip.append(title,basis);
