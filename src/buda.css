@@ -44,3 +44,10 @@
 }
 .buda-jump:is(:hover,:focus-visible) { color:#18140f; }
 .buda-jump:focus-visible { outline:2px solid currentColor; outline-offset:2px; }
+
+/* The latest sheet has four square, full-bleed panels (no masthead). */
+.buda-current .buda-panel { aspect-ratio:1; }
+.buda-current .buda-panel img { width:203.57%; height:203.57%; top:-1.14%; left:-1.14%; }
+.buda-current .buda-panel--2 img, .buda-current .buda-panel--4 img { left:-102.44%; }
+.buda-current .buda-panel--3 img, .buda-current .buda-panel--4 img { top:-102.76%; }
+.buda-backissue[id], #buda-14 { scroll-margin-top:12.5rem; }
