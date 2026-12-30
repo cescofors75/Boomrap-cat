@@ -45,7 +45,7 @@
       } else {
         provider = url.hostname==='www.enderrock.cat' && url.pathname.startsWith('/sona9/') ? 'Sona9' : 'Web';
       }
-      const credits = item.song==='La caleta'?'Hereus del Beat · Galgo Lento':artist.name;
+      const credits = item.song==='La caleta'?'Hereus del Beat · Galgo Lento':id==='fuerads'?'FueraD$ · Vinnie Kairos':artist.name;
       songs.set(key,{name,credits,listen:url.href,embed,provider});
       order.push(key);
     }
