@@ -146,7 +146,7 @@ for (const [,f] of artists) {
 const byDate = [...events].sort((a,b)=>b.date.localeCompare(a.date));
 const dateFmt = new Intl.DateTimeFormat('ca-ES',{dateStyle:'long',timeZone:'UTC'});
 const showTitle = event => event.title.replaceAll('&amp;','&');
-const showDate = event => dateFmt.format(new Date(event.date+'T12:00:00Z'));
+const showDate = event => event.dateEnd ? dateFmt.formatRange(new Date(event.date+'T12:00:00Z'),new Date(event.dateEnd+'T12:00:00Z')) : dateFmt.format(new Date(event.date+'T12:00:00Z'));
 const placeLinks = people => people.map(([id,f])=>`<a href="${route(id)}">${esc(f.name)}</a>`);
 const crumbs = (name,href) => ({'@context':'https://schema.org','@type':'BreadcrumbList','itemListElement':[
   {'@type':'ListItem',position:1,name:'Boomrap.cat',item:origin+'/'},

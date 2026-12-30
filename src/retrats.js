@@ -1,6 +1,7 @@
 'use strict';
 
 const portraits = {
+  "llengua-morta": {"code": "052", "file": "llengua-morta", "focus": "50% 45%", "caption": "Llengua Morta · fotografia promocional", "credit": "Fotografia facilitada pel grup", "full": true},
   "fuerads": {"code": "051", "src": "assets/retrats/fuerads-passeig-maritim.jpg", "focus": "50% 50%", "caption": "Portada de «Passeig Marítim» (2025)", "credit": "Vinnie Kairos i FueraD$ · Radio Rahim Records, via Apple Music", "url": "https://music.apple.com/es/album/ni-una-engruna/1790449261?i=1790449262", "full": true},
   "neesound": {"code": "050", "src": "assets/retrats/neesound-poble.jpg", "focus": "50% 50%", "caption": "Miniatura de «POBLE» (2026)", "credit": "neesound · publicació oficial a YouTube (Amuseio AB)", "url": "https://www.youtube.com/watch?v=hwnlFCDMjKI", "full": true},
   "bader": {"code": "049", "src": "assets/retrats/bader-moises.jpg", "focus": "50% 50%", "caption": "Portada de «Moisès» (2026)", "credit": "Bader · CabrenysRecords, via Amazon Music", "url": "https://music.amazon.es/albums/B0HW8SD4BK", "full": true},

@@ -1,6 +1,8 @@
 (() => {
   'use strict';
   const cities = {
+  "espluga-de-francoli": {"name": "L’Espluga de Francolí", "region": "Conca de Barberà · Tarragona", "lon": 1.1034833333333334, "lat": 41.39704166666667, "offset": [-20, -20], "context": "El grup Llengua Morta ha confirmat l’Espluga de Francolí com el municipi que representa. Punt orientatiu del terme municipal.", "source": ["Posició geogràfica · Idescat", "https://www.idescat.cat/pub/?geo=mun%3A430542&id=inddt&n=4699"]},
+  "vilanova-i-la-geltru": {"name": "Vilanova i la Geltrú", "region": "Garraf", "lon": 1.72645, "lat": 41.224130555555554, "offset": [-30, 20], "source": ["Posició geogràfica · Idescat", "https://www.idescat.cat/pub/?geo=mun%3A083073&id=inddt&n=4699"]},
   "olot": {"name": "Olot", "region": "Garrotxa · Girona", "lon": 2.4893055555555557, "lat": 42.183188888888886, "offset": [-50, -18], "context": "FueraD$ ha confirmat Olot com a municipi d’origen. Actualment viu a Barcelona. El punt és orientatiu, al nucli municipal.", "source": ["Posició geogràfica · Idescat", "https://www.idescat.cat/pub/?geo=mun:171143&id=inddt&n=4699"]},
   "bellcaire-d-emporda": {"name": "Bellcaire d’Empordà", "region": "Baix Empordà · Girona", "lon": 3.0949, "lat": 42.0801, "offset": [35, -10], "context": "neesound ha confirmat Bellcaire d’Empordà com el seu municipi. El punt és orientatiu, al nucli municipal.", "source": ["Nucli municipal · Getty Thesaurus of Geographic Names", "https://www.getty.edu/vow/TGNFullDisplay?english=Y&find=&nation=Cape+Verde&place=&subjectid=7346679"]},
   "lloret-de-mar": {"name": "Lloret de Mar", "region": "La Selva · Costa Brava", "lon": 2.8333, "lat": 41.7, "offset": [40, 8], "context": "Vincle històric amb l’escena de turntablism de Lloret: Skratch Comando, DJ Tillo, NoNe, DJ Swing i TiTo JuanPe. Punt orientatiu del municipi.", "source": ["Història de DJ Tillo i Skratch Comando · Lloret Gaceta", "https://lloretgaceta.com/mojiganga-vol-3-dj-tillo-desde-sus-inicios-pioneros-con-skratch-comando-hasta-llenar-estadios-con-macaco-y-su-actual-gira-con-orishas/"]},
@@ -172,6 +174,8 @@
   }
 };
   const events = [
+    {"id": "llengua-morta-camon", "title": "Llengua Morta · Camon Fest", "date": "2027-04-02", "dateEnd": "2027-04-03", "venue": "Camon Fest · recinte pendent de confirmar", "city": "espluga-de-francoli", "note": "Festival del 2 al 3 d’abril, en homenatge a Àlex Camón. Participació confirmada pel grup; dia i hora exactes de l’actuació pendents.", "sources": [["Cartell i informació · EFMR", "https://www.efmr.cat/blog/2026/12/04/neix-a-lespluga-un-festival-per-commemorar-la-figura-de-lalex-camon/"], ["Fitxa de Llengua Morta", "https://boomrap.cat/artistes/llengua-morta"]]},
+    {"id": "llengua-morta-tingladu", "title": "Llengua Morta · El Tingladu", "date": "2027-07-23", "venue": "Parc de la Torre d’Enveja", "city": "vilanova-i-la-geltru", "note": "El festival se celebra del 22 al 24 de juliol. Llengua Morta figura al cartell del divendres 23; hora pendent de confirmar.", "sources": [["Festival · El Tingladu", "https://eltingladu.cat/"], ["Cartell per dies · Fem Escena", "https://www.femescena.cat/noticies/el-tingladu-presenta-cartell-i-deixa-un-cap-de-cartell-per-a/"], ["Fitxa de Llengua Morta", "https://boomrap.cat/artistes/llengua-morta"]]},
     {"id": "white-t-poppcc", "title": "White T · POPPCC", "date": "2027-03-19", "venue": "Sala Upload", "city": "barcelona", "note": "Concert confirmat per l’artista dins del festival POPPCC. Hora, cartell complet i entrades pendents de publicació.", "sources": [["Programació de la sala (pendent d’anunci)", "https://sala-upload.com/ca/agenda/"], ["Fitxa de White T", "https://boomrap.cat/artistes/white-t"]]},
     {"id": "poggioli-laut", "title": "Poggioli · COM HO FÈIEM ABANS", "date": "2027-01-28", "time": "21:00", "venue": "LAUT", "city": "barcelona", "note": "Concert de presentació del disc confirmat per l’artista. Carrer de Vila i Vilà, 63. Consulta les entrades i les condicions d’accés.", "sources": [["Entrades i informació · Baila.fm", "https://www.baila.fm/es/evento/poggioli-com-ho-feiem-abans-barcelona-2027"], ["Programació · LAUT", "https://laut.es/concert"], ["Fitxa de Poggioli", "https://boomrap.cat/artistes/poggioli"]]},
     {
@@ -213,7 +217,7 @@
     (city.people ??= []).push([id, artist.name]);
   }
   const today = new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Madrid',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
-  const upcoming = events.filter(event=>event.date >= today).sort((a,b)=>a.date.localeCompare(b.date));
+  const upcoming = events.filter(event=>(event.dateEnd||event.date) >= today).sort((a,b)=>a.date.localeCompare(b.date));
   const months = ['GEN','FEB','MAR','ABR','MAI','JUN','JUL','AGO','SET','OCT','NOV','DES'];
   const monthFormat = new Intl.DateTimeFormat('ca-ES',{month:'long',year:'numeric',timeZone:'UTC'});
   const dayFormat = new Intl.DateTimeFormat('ca-ES',{dateStyle:'long',timeZone:'UTC'});
@@ -235,10 +239,13 @@
     if (!entries.length) return '<p class="empty">'+empty+'</p>';
     return '<ul class="agenda-list">'+entries.map(event=>{
       const date = new Date(event.date+'T12:00:00Z');
+      const end = event.dateEnd ? new Date(event.dateEnd+'T12:00:00Z') : null;
+      const label = end ? dayFormat.formatRange(date,end) : dayFormat.format(date);
+      const dayNumber = end ? date.getUTCDate()+'–'+end.getUTCDate() : date.getUTCDate();
       const place = cities[event.city].name+' · '+event.venue;
       const id = withId ? ' id="e-'+event.id+'"' : '';
       const poster = event.poster ? external(event.poster, '<img class="event-poster" src="'+event.poster+'" width="1080" height="1350" loading="lazy" alt="Amplia el cartell de Fetitxe 13 a Reus, 19 de desembre de 2026">') : '';
-      return '<li class="event"'+id+' tabindex="-1"><time datetime="'+event.date+(event.time?'T'+event.time:'')+'" aria-label="'+dayFormat.format(date)+'"><strong>'+date.getUTCDate()+'</strong>'+months[date.getUTCMonth()]+' <small>'+date.getUTCFullYear()+'</small></time><div><h3>'+event.title+'</h3><p>'+place+(event.time?' · '+event.time+' h':'')+'</p>'+(event.note?'<p class="event-note">'+event.note+'</p>':'')+poster+'</div><div class="agenda-links">'+event.sources.map(([label,url])=>external(url,label)).join('')+(withId?'<a href="#concerts-'+event.city+'">Mapa</a>':'')+'</div></li>';
+      return '<li class="event"'+id+' tabindex="-1"><time datetime="'+event.date+(event.time?'T'+event.time:'')+'" aria-label="'+label+'"><strong>'+dayNumber+'</strong>'+months[date.getUTCMonth()]+' <small>'+date.getUTCFullYear()+'</small></time><div><h3>'+event.title+'</h3><p>'+place+(event.time?' · '+event.time+' h':'')+'</p>'+(event.note?'<p class="event-note">'+event.note+'</p>':'')+poster+'</div><div class="agenda-links">'+event.sources.map(([label,url])=>external(url,label)).join('')+(withId?'<a href="#concerts-'+event.city+'">Mapa</a>':'')+'</div></li>';
     }).join('')+'</ul>';
   }
   function calendar() {
@@ -249,10 +256,10 @@
     let cells = ['Dl','Dt','Dc','Dj','Dv','Ds','Dg'].map(label=>'<span>'+label+'</span>').join('')+'<span aria-hidden="true"></span>'.repeat(padding);
     for(let d=1;d<=length;d++){
       const date = new Date(Date.UTC(year,month,d)), key = date.toISOString().slice(0,10);
-      const count = monthEvents.filter(event=>event.date===key).length;
+      const count = monthEvents.filter(event=>event.date<=key && (event.dateEnd||event.date)>=key).length;
       cells+='<button type="button" class="datebtn'+(count?' has-event':'')+'" data-day="'+key+'" aria-pressed="'+(selectedDay===key)+'" aria-label="'+dayFormat.format(date)+' · '+count+(count===1?' cita':' cites')+'"'+(count?'':' disabled')+'>'+d+(count?'<i aria-hidden="true"></i>':'')+'</button>';
     }
-    const rows = selectedDay ? monthEvents.filter(event=>event.date===selectedDay) : monthEvents;
+    const rows = selectedDay ? monthEvents.filter(event=>event.date<=selectedDay && (event.dateEnd||event.date)>=selectedDay) : monthEvents;
     return '<div class="cal"><div class="cal-head"><button class="radbtn" type="button" data-month="-1">Anterior</button><strong>'+monthFormat.format(displayedMonth)+'</strong><button class="radbtn" type="button" data-month="1">Següent</button></div><div class="cal-grid">'+cells+'</div></div><div aria-live="polite">'+eventList(rows,'No hi ha cites publicades aquest mes.')+'</div>';
   }
   function boloMapContents() {
@@ -342,7 +349,7 @@
     if(hash.startsWith('e-')){
       const event=events.find(item=>item.id===hash.slice(2));
       if(!event) return;
-      view=event.date<today?'calendar':'list';
+      view=(event.dateEnd||event.date)<today?'calendar':'list';
       if(view==='calendar'){
         selectedDay=event.date;
         displayedMonth=new Date(event.date.slice(0,7)+'-01T00:00:00Z');
