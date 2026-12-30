@@ -1,6 +1,7 @@
 'use strict';
 
 const fitxes = {
+  "neesound": {"name": "neesound", "role": "Rap en català · altres estils", "place": "Bellcaire d’Empordà (Baix Empordà)", "map": "bellcaire-d-emporda", "work": "POBLE · Soja (2026)", "song": "POBLE", "listenUrl": "https://www.youtube.com/watch?v=hwnlFCDMjKI", "why": "neesound és un artista de Bellcaire d’Empordà. El 2026 ha publicat «Soja» i «POBLE», dos temes en català. La seva proposta explora altres formes de rap, més enllà del boom bap clàssic. A Boomrap.cat ens agrada descobrir la diversitat del rap en català i dels Països Catalans.", "extraTracks": [{"key": "neesound-soja", "song": "Soja", "listenUrl": "https://www.youtube.com/watch?v=71_huqHVApc"}], "links": [["Canal de neesound · YouTube", "https://www.youtube.com/@neesound"], ["Discografia · Apple Music", "https://music.apple.com/us/artist/neesound/1807142263"]]},
   "bader": {
     "name": "Bader", "role": "Rap en català", "place": null, "map": null,
     "work": "Moisès · FIRECRACKER (2026)", "song": "Moisès",

@@ -40,7 +40,7 @@ const html=read('index.html');
 assert.match(html, /<nav class="station-nav"[^>]*>[^\n]*<a href="\/actualitat">Actualitat<\/a>/);
 const featured=html.match(/<\/header>\s*<main id="contingut"[^>]*>\s*(<section class="actualitat-destacada nord-intro"[\s\S]*?<\/section>)/)?.[1];
 assert(featured,'Actualitat is the first section below the existing header and player');
-assert.match(featured, /Actualitat[\s\S]*Novetats del fanzín · 14 entrades/);
+assert.match(featured, /Actualitat[\s\S]*Novetats del fanzín · 15 entrades/);
 assert.match(featured, /href="\/actualitat#noves-fitxes"/);
 assert.match(featured, /Del Nord al Sud, <span>un mateix ritme\.<\/span>/);
 assert.match(featured, /href="\/actualitat#nord-sud"/);
@@ -54,7 +54,7 @@ assert.match(nord,/no hi ha cap trobada programada/);
 assert.match(nord,/href="\/#contacte"/);
 assert.match(nord,/href="\/mapa"/);
 const updates = [...news.matchAll(/<article class="card news-card incorporation" id="fitxa-([a-z0-9-]+)">([\s\S]*?)<\/article>/g)];
-assert.deepEqual(updates.map(x=>x[1]),['bader','skratch-comando','dj-can','white-t','vanks','faggot-hunters','ladela','poggioli','ghetto-studio','amitapis','bibi085','jaime-reas','es-pera','manyacaes']);
+assert.deepEqual(updates.map(x=>x[1]),['neesound','bader','skratch-comando','dj-can','white-t','vanks','faggot-hunters','ladela','poggioli','ghetto-studio','amitapis','bibi085','jaime-reas','es-pera','manyacaes']);
 for (const [,id,card] of updates) {
   assert(card.includes('href="/artistes/'+id+'"'));
   if (id==='bader') assert.doesNotMatch(card,/href="\/#mapa-/);
@@ -169,6 +169,30 @@ assert.match(get('scene-map').innerHTML,/data-city="banyuls-de-la-marenda" aria-
 assert.match(get('scene-map').innerHTML,/data-person="ghetto-studio">Ghetto Studio/);
 assert.match(get('scene-map').innerHTML,/ja no està en actiu/);
 assert.match(read('artistes/ghetto-studio/index.html'),/Fitxa històrica, no formació en actiu/);
+// neesound: artist-confirmed locality, both tracks and explicit non-boom-bap positioning.
+const neesound=read('artistes/neesound/index.html');
+assert.match(neesound,/Bellcaire d’Empordà/);
+assert.match(neesound,/més enllà del boom bap clàssic/);
+assert.match(neesound,/neesound-poble\.jpg/);
+assert.match(read('mapa/index.html'),/\/artistes\/neesound/);
+assert(vm.runInContext("profile('neesound', false)",context));
+assert.deepEqual(get('lloc-fitxa').children.map(link=>link.attributes.href),['#mapa-bellcaire-d-emporda']);
+for (const [key,title,video] of [['neesound','POBLE','hwnlFCDMjKI'],['neesound-soja','Soja','71_huqHVApc']]) {
+  const url='https://www.youtube.com/watch?v='+video;
+  assert(neesound.includes('href="'+url+'">Escolta «'+title+'»'));
+  assert(get('station-pick').children.some(o=>o.value===key && o.label==='neesound — '+title));
+  get('station-pick').value=key;
+  for (const fn of get('station-pick').handlers.change) fn();
+  assert.match(get('station-play').textContent,/YouTube/);
+  click(get('station-play'));
+  assert(!get('player').hidden);
+  assert(get('frame').children[0].src.startsWith('https://www.youtube-nocookie.com/embed/'+video+'?'));
+  assert.equal(get('watch').href,url);
+}
+context.location.hash='#mapa-bellcaire-d-emporda';
+vm.runInContext(read('radar.js'),context,{filename:'radar-bellcaire'});
+assert.match(get('scene-map').innerHTML,/data-city="bellcaire-d-emporda" aria-pressed="true"/);
+assert.match(get('scene-map').innerHTML,/data-person="neesound">neesound/);
 // Bader publishes without a location until the artist confirms one.
 const bader=read('artistes/bader/index.html');
 assert.match(bader,/bader-moises\.jpg/);
